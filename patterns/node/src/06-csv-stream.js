@@ -1,0 +1,27 @@
+// API: async function* and yield · readline.createInterface({ input }) · for await · pipeline · createWriteStream
+// The file can be bigger than the memory: always work line by line.
+import { createReadStream, createWriteStream } from "node:fs";
+import readline from "node:readline";
+import { pipeline } from "node:stream/promises";
+
+// Reads a CSV from a Readable. The first line has the names of the columns.
+// "name,age\nAnn,30" gives { name: "Ann", age: "30" }. (No quotes to handle.)
+export async function* readCsv(input) {
+  throw new Error("TODO");
+}
+
+// Sum of one column. `rows` is an async iterable, like the result of readCsv.
+export async function sumColumn(rows, column) {
+  throw new Error("TODO");
+}
+
+// given
+async function* toJsonLines(rows) {
+  for await (const row of rows) yield `${JSON.stringify(row)}\n`;
+}
+
+// Turns the CSV file `from` into the file `to`, with one JSON object per line.
+// Use pipeline with: readCsv(...), toJsonLines, and a write stream.
+export async function csvToJsonLines(from, to) {
+  throw new Error("TODO");
+}

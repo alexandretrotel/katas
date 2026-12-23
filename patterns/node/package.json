@@ -1,0 +1,16 @@
+{
+  "name": "patterns-node",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#kata/*": {
+      "solutions": "./solutions/*",
+      "default": "./src/*"
+    }
+  },
+  "scripts": {
+    "kata": "sh -c 'node --test --watch test/$0*.test.js'",
+    "test": "node --test 'test/*.test.js'",
+    "test:solutions": "node --conditions=solutions --test 'test/*.test.js'"
+  }
+}

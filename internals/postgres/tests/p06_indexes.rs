@@ -1,4 +1,4 @@
-use postgres_internals::p06_indexes::*;
+use internals_postgres::p06_indexes::*;
 
 const EMAILS: [(&str, Ctid); 4] = [("ann", (0, 3)), ("bob", (0, 1)), ("eve", (1, 2)), ("tom", (0, 2))];
 const PLACES: [(&str, &str); 4] = [("FR", "Lyon"), ("FR", "Paris"), ("UK", "London"), ("US", "Paris")];

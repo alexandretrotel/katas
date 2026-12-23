@@ -1,4 +1,4 @@
-use postgres_internals::p08_pool::*;
+use internals_postgres::p08_pool::*;
 use tokio::time::Instant;
 
 #[tokio::test(start_paused = true)]

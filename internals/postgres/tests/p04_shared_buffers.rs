@@ -1,4 +1,4 @@
-use postgres_internals::p04_shared_buffers::*;
+use internals_postgres::p04_shared_buffers::*;
 
 fn buffers(slots: &[(u32, u8)]) -> Buffers {
     let slots = slots.iter().map(|&(page, usage)| Slot { page: Some(page), usage }).collect();

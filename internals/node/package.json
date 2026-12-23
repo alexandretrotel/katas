@@ -1,5 +1,5 @@
 {
-  "name": "react-internals",
+  "name": "internals-node",
   "private": true,
   "type": "module",
   "imports": {

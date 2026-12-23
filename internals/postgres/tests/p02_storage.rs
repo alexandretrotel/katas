@@ -1,4 +1,4 @@
-use postgres_internals::p02_storage::*;
+use internals_postgres::p02_storage::*;
 
 #[test]
 fn test_parse_ctid() {

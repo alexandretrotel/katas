@@ -1,4 +1,4 @@
-use postgres_internals::p05_wal::*;
+use internals_postgres::p05_wal::*;
 use std::collections::HashMap;
 
 #[test]

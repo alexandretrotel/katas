@@ -26,11 +26,11 @@ cd rust && cargo test --test 's01*'
 The katas about my articles work the same way, from their own folder:
 
 ```bash
-cd alexandretrotel.org/react-internals && npm run kata r01
+cd internals/react && npm run kata r01
 ```
 
 ```bash
-cd alexandretrotel.org/postgres-internals && cargo test --test 'p01*'
+cd internals/postgres && cargo test --test 'p01*'
 ```
 
 With npm, the test runs again each time you save. With Cargo, a kata you have not done yet fails with `not yet implemented`. This is normal.
@@ -55,11 +55,11 @@ With npm, the test runs again each time you save. With Cargo, a kata you have no
 | c06 | a tiny async runtime with only the std (the bridge to Tokio) |
 | t01 → t08 | Tokio: tasks, time, channels, limits, clean shutdown, blocking code, io, TCP |
 
-## Ideas from alexandretrotel.org (`alexandretrotel.org/`)
+## Internals (`internals/`)
 
 These katas come from the articles on [alexandretrotel.org](https://www.alexandretrotel.org). There is one folder per series.
 
-### Node internals (`node-internals/`, in JavaScript)
+### Node internals (`internals/node/`, in JavaScript)
 
 | Kata | Article |
 | --- | --- |
@@ -69,7 +69,7 @@ These katas come from the articles on [alexandretrotel.org](https://www.alexandr
 | i04 | Modules (write `require` again) |
 | i05 | The thread pool, Blocking the loop |
 
-### React internals (`react-internals/`, in JavaScript)
+### React internals (`internals/react/`, in JavaScript)
 
 | Kata | Article |
 | --- | --- |
@@ -77,7 +77,7 @@ These katas come from the articles on [alexandretrotel.org](https://www.alexandr
 | r02, r03 | Back to hooks (`useState`, `useMemo`, `useRef`) |
 | r04 → r07 | The render phase (lanes, work loop, keys, Suspense) |
 
-### Postgres internals (`postgres-internals/`, in Rust)
+### Postgres internals (`internals/postgres/`, in Rust)
 
 | Kata | Article |
 | --- | --- |
@@ -92,4 +92,4 @@ These katas come from the articles on [alexandretrotel.org](https://www.alexandr
 
 ## Where to start
 
-Do one Node kata and one Rust kata per day, in order. Keep the `alexandretrotel.org/` folder for after the basics.
+Do one Node kata and one Rust kata per day, in order. Keep the `internals/` folder for after the basics.

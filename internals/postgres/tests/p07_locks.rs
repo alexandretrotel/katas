@@ -1,4 +1,4 @@
-use postgres_internals::p07_locks::*;
+use internals_postgres::p07_locks::*;
 use std::collections::HashMap;
 use Lock::*;
 

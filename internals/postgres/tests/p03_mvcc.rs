@@ -1,4 +1,4 @@
-use postgres_internals::p03_mvcc::*;
+use internals_postgres::p03_mvcc::*;
 
 fn snapshot() -> Snapshot {
     Snapshot { xmin: 820, xmax: 824, running: vec![820, 822] }

@@ -1,4 +1,4 @@
-use postgres_internals::p01_wire_protocol::*;
+use internals_postgres::p01_wire_protocol::*;
 
 #[test]
 fn test_encode_query() {

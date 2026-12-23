@@ -1,0 +1,25 @@
+{
+  // The strict rules, the same everywhere. Node.js and Vite run the files: tsrs only checks the types.
+  "compilerOptions": {
+    "target": "esnext",
+    "lib": ["esnext"],
+    "types": [],
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+
+    // Only syntax that Node.js can remove: no enum, and "import type" for the types.
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+
+    "noEmit": true,
+    "incremental": true,
+    "tsBuildInfoFile": "${configDir}/node_modules/.cache/tsrs.tsbuildinfo",
+    "skipLibCheck": true
+  }
+}

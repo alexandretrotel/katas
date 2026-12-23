@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./cli" },
+    { "path": "./katas/basics/node" },
+    { "path": "./katas/basics/react/tsconfig.app.json" },
+    { "path": "./katas/basics/react/tsconfig.node.json" },
+    { "path": "./katas/intermediate/node" },
+    { "path": "./katas/intermediate/react/tsconfig.app.json" },
+    { "path": "./katas/intermediate/react/tsconfig.node.json" },
+    { "path": "./katas/advanced/node" },
+    { "path": "./katas/advanced/react" }
+  ]
+}

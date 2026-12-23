@@ -1,7 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
-// `pnpm test:solutions` runs the same tests on the solutions/ folder.
 const folder = process.env.SOLUTIONS ? "./solutions" : "./src";
 
 export default defineConfig({
@@ -11,7 +10,6 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     include: ["test/*.test.tsx"],
-    // React logs every error a component throws. This keeps the output short.
     onConsoleLog: () => false,
   },
 });

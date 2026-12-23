@@ -1,0 +1,3 @@
+[workspace]
+members = ["rust", "alexandretrotel.org/postgres-internals"]
+resolver = "3"

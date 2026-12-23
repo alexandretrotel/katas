@@ -1,3 +1,3 @@
 [workspace]
-members = ["rust", "internals/postgres"]
+members = ["basics/rust", "internals/postgres"]
 resolver = "3"

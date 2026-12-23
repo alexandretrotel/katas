@@ -185,13 +185,9 @@ importers:
 
   .: {}
 
-  internals/node: {}
+  basics/node: {}
 
-  internals/react: {}
-
-  node: {}
-
-  react:
+  basics/react:
     dependencies:
       react:
         specifier: ^19.3.1
@@ -215,6 +211,10 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(jsdom@31.3.0)(vite@8.4.5)
+
+  internals/node: {}
+
+  internals/react: {}
 
 packages:
 

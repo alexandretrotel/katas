@@ -37,8 +37,8 @@ export const snippets = {
 };
 
 export const predictions = {
-  basics: [], // e.g. ["sync", "promise", ...]
-  insideIo: [],
-  asyncFunction: [],
-  esModule: [],
+  basics: [], // TODO, e.g. ["sync", "promise", ...]
+  insideIo: [], // TODO
+  asyncFunction: [], // TODO
+  esModule: [], // TODO
 };

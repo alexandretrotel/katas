@@ -1,5 +1,5 @@
 packages:
-  - node
-  - react
+  - basics/node
+  - basics/react
   - internals/node
   - internals/react

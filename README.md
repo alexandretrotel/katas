@@ -25,18 +25,18 @@ mise run setup
 Then start a kata with its folder and its number:
 
 ```bash
-mise run kata node 01
+mise run kata basics/node 01
 ```
 
 ## Katas
 
 | Folder | Level | Katas | Topics |
 | --- | --- | --- | --- |
-| [`node`](node/src) | Basics | `01` → `17` | path, fs, streams, crypto, http, workers |
-| [`rust`](rust/src) | Basics | `s01` → `s14` | the standard library |
+| [`basics/node`](basics/node/src) | Basics | `01` → `17` | path, fs, streams, crypto, http, workers |
+| [`basics/rust`](basics/rust/src) | Basics | `s01` → `s14` | the standard library |
 | | | `c01` → `c06` | threads, channels, locks, atomics |
 | | | `t01` → `t08` | Tokio |
-| [`react`](react/src) | Basics | `01` → `16` | props, state, effects, context, Suspense, actions |
+| [`basics/react`](basics/react/src) | Basics | `01` → `16` | props, state, effects, context, Suspense, actions |
 | [`internals/node`](internals/node/src) | Advanced | `i01` → `i05` | event loop, backpressure, modules |
 | [`internals/react`](internals/react/src) | Advanced | `r01` → `r07` | elements, hooks, lanes, work loop |
 | [`internals/postgres`](internals/postgres/src) | Advanced | `p01` → `p08` | wire protocol, MVCC, WAL, indexes, locks |

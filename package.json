@@ -1,6 +1,7 @@
 {
   "name": "katas",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@12.30.1",
   "scripts": {
     "test:solutions": "pnpm -r test:solutions"

@@ -1,0 +1,11 @@
+[package]
+name = "basics-rust"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+solutions = []
+
+[dependencies]
+tokio = { version = "1", features = ["full", "test-util"] }

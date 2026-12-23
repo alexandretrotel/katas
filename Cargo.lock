@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "basics-rust"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
 name = "bytes"
 version = "1.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -20,13 +27,6 @@ dependencies = [
 
 [[package]]
 name = "internals-postgres"
-version = "0.1.0"
-dependencies = [
- "tokio",
-]
-
-[[package]]
-name = "katas"
 version = "0.1.0"
 dependencies = [
  "tokio",

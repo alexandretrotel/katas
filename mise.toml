@@ -10,9 +10,9 @@ description = "Install the packages (do this once)"
 run = "pnpm install"
 
 [tasks.kata]
-description = "Start a kata, for example: mise run kata react 01"
+description = "Start a kata, for example: mise run kata basics/react 01"
 usage = '''
-arg "<folder>" help="node, rust, react, internals/node, internals/react or internals/postgres"
+arg "<folder>" help="basics/node, basics/rust, basics/react, internals/node..."
 arg "<kata>" help="The start of the file name: 01, s01, r01..."
 '''
 raw = true

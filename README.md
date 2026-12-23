@@ -32,23 +32,23 @@ The first time, it installs the packages. Then it opens the first kata and runs 
 | `mise run learn basics/react`   | Only one level or folder                  |
 | `mise run learn basics/node/01` | Only one kata                             |
 | `mise run typecheck`            | Check the TypeScript types                |
-| `mise run format`               | Format all the files, except Rust         |
+| `mise run format`               | Format all the files                      |
 
 The katas you finished are in `.progress`. Commit it with your answers.
 
 ## Katas
 
-| Folder                                               | Katas | Topics                                               |
-| ---------------------------------------------------- | ----- | ---------------------------------------------------- |
-| [`basics/node`](katas/basics/node/src)               | 17    | path, fs, streams, crypto, http, workers             |
-| [`basics/rust`](katas/basics/rust/src)               | 28    | standard library, threads, channels, locks, Tokio    |
-| [`basics/react`](katas/basics/react/src)             | 16    | props, state, effects, context, Suspense, actions    |
-| [`intermediate/node`](katas/intermediate/node/src)   | 8     | retry, cache, router, middleware, job queue          |
-| [`intermediate/rust`](katas/intermediate/rust/src)   | 8     | newtype, builder, errors, state machine, worker pool |
-| [`intermediate/react`](katas/intermediate/react/src) | 8     | search, forms, modal, tabs, query cache, undo        |
-| [`advanced/node`](katas/advanced/node/src)           | 5     | event loop, backpressure, modules                    |
-| [`advanced/react`](katas/advanced/react/src)         | 7     | elements, hooks, lanes, work loop                    |
-| [`advanced/postgres`](katas/advanced/postgres/src)   | 8     | wire protocol, MVCC, WAL, indexes, locks             |
+| Folder                                                     | Katas | Topics                                               |
+| ---------------------------------------------------------- | ----- | ---------------------------------------------------- |
+| [`01-basics/node`](katas/01-basics/node/src)               | 17    | path, fs, streams, crypto, http, workers             |
+| [`01-basics/rust`](katas/01-basics/rust/src)               | 28    | standard library, threads, channels, locks, Tokio    |
+| [`01-basics/react`](katas/01-basics/react/src)             | 16    | props, state, effects, context, Suspense, actions    |
+| [`02-intermediate/node`](katas/02-intermediate/node/src)   | 8     | retry, cache, router, middleware, job queue          |
+| [`02-intermediate/rust`](katas/02-intermediate/rust/src)   | 8     | newtype, builder, errors, state machine, worker pool |
+| [`02-intermediate/react`](katas/02-intermediate/react/src) | 8     | search, forms, modal, tabs, query cache, undo        |
+| [`03-advanced/node`](katas/03-advanced/node/src)           | 5     | event loop, backpressure, modules                    |
+| [`03-advanced/react`](katas/03-advanced/react/src)         | 7     | elements, hooks, lanes, work loop                    |
+| [`03-advanced/postgres`](katas/03-advanced/postgres/src)   | 8     | wire protocol, MVCC, WAL, indexes, locks             |
 
 In each folder, go in order: the katas get harder. Do the basics first, then intermediate, then advanced. The advanced katas come from the articles on [alexandretrotel.org](https://www.alexandretrotel.org).
 
@@ -62,7 +62,7 @@ In each folder, go in order: the katas get harder. Do the basics first, then int
 To empty a kata, commit your answer, then take the first version back:
 
 ```bash
-git restore --source origin/main katas/basics/node/src/01-path.ts
+git restore --source origin/main katas/01-basics/node/src/01-path.ts
 ```
 
 Turn off AI autocomplete in your editor for this folder.

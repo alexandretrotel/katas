@@ -1,3 +1,3 @@
 [workspace]
-members = ["katas/basics/rust", "katas/intermediate/rust", "katas/advanced/postgres"]
+members = ["katas/01-basics/rust", "katas/02-intermediate/rust", "katas/03-advanced/postgres"]
 resolver = "3"

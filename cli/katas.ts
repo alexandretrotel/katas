@@ -7,15 +7,15 @@ export type Kata = { id: string; name: string; runner: Runner; folder: string; f
 export const ROOT = path.join(import.meta.dirname, "..");
 
 export const FOLDERS: Record<string, Runner> = {
-  "basics/node": "node",
-  "basics/rust": "cargo",
-  "basics/react": "vitest",
-  "intermediate/node": "node",
-  "intermediate/rust": "cargo",
-  "intermediate/react": "vitest",
-  "advanced/node": "node",
-  "advanced/react": "node",
-  "advanced/postgres": "cargo",
+  "01-basics/node": "node",
+  "01-basics/rust": "cargo",
+  "01-basics/react": "vitest",
+  "02-intermediate/node": "node",
+  "02-intermediate/rust": "cargo",
+  "02-intermediate/react": "vitest",
+  "03-advanced/node": "node",
+  "03-advanced/react": "node",
+  "03-advanced/postgres": "cargo",
 };
 
 const STD_CONCURRENCY_TOKIO = "sct";
@@ -34,5 +34,5 @@ export function findKatas(wanted: string): Kata[] {
           return { id: `${id}/${name}`, name, runner, folder, file: `katas/${id}/src/${file}` };
         });
     })
-    .filter(({ id }) => id.startsWith(wanted));
+    .filter(({ id }) => id.includes(wanted));
 }

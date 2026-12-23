@@ -13,9 +13,7 @@ program
     const katas = findKatas(wanted);
     const first = katas.find((kata) => !isDone(kata)) ?? katas[0];
     if (!first)
-      return program.error(
-        `No kata starts with "${wanted}". Try: ${Object.keys(FOLDERS).join(", ")}`,
-      );
+      return program.error(`No kata matches "${wanted}". Try: ${Object.keys(FOLDERS).join(", ")}`);
     if (!process.stdin.isTTY) return program.error("Run this in a terminal.");
     startSession(katas, first);
   })

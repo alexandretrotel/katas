@@ -205,13 +205,9 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.5(@types/node@26.6.12))
 
-  katas/advanced/node: {}
+  katas/01-basics/node: {}
 
-  katas/advanced/react: {}
-
-  katas/basics/node: {}
-
-  katas/basics/react:
+  katas/01-basics/react:
     dependencies:
       react:
         specifier: ^19.3.1
@@ -242,9 +238,9 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.5(@types/node@26.6.12))
 
-  katas/intermediate/node: {}
+  katas/02-intermediate/node: {}
 
-  katas/intermediate/react:
+  katas/02-intermediate/react:
     dependencies:
       react:
         specifier: ^19.3.1
@@ -274,6 +270,10 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.5(@types/node@26.6.12))
+
+  katas/03-advanced/node: {}
+
+  katas/03-advanced/react: {}
 
 packages:
 

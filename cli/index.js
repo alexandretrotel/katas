@@ -10,9 +10,16 @@ import { Session } from "./session.js";
 
 const root = path.join(import.meta.dirname, "..");
 
-async function open(katas, progress, first, onNext) {
+// The katas after this one, then the ones before it.
+function others(katas, kata) {
+  const index = katas.indexOf(kata);
+  return [...katas.slice(index + 1), ...katas.slice(0, index)];
+}
+
+async function open(first, { katas, progress, next, previous, enter }) {
+  enter(first);
   if (process.stdin.isTTY && process.stdout.isTTY) {
-    return new Session({ root, katas, progress, onNext }).start(first);
+    return new Session({ root, katas, progress, next, previous, enter }).start(first);
   }
   // No keyboard (CI, or a pipe): run the tests once.
   const result = await runKata(first);
@@ -23,34 +30,31 @@ async function open(katas, progress, first, onNext) {
 
 async function learn(katas, progress) {
   const todo = (kata) => !progress.isDone(kata.id);
+  const next = (kata) => others(katas, kata).find(todo);
+  const previous = (kata) => katas[katas.indexOf(kata) - 1];
+  const enter = (kata) => progress.setCurrent(kata.id);
+  // Continue where you stopped.
   const current = katas.find((kata) => kata.id === progress.data.current);
-  const first = current && todo(current) ? current : (katas.find(todo) ?? katas[0]);
-  // The next kata to do after this one. At the end, go back to the ones you skipped.
-  const next = (kata) => {
-    const index = katas.indexOf(kata);
-    return [...katas.slice(index + 1), ...katas.slice(0, index)].find(todo) ?? null;
-  };
-  await open(katas, progress, first, next);
+  const first = current && !todo(current) ? next(current) : (current ?? katas.find(todo));
+  await open(first ?? katas[0], { katas, progress, next, previous, enter });
 }
 
 async function review(katas, progress) {
-  const begin = (kata) => {
-    if (!progress.data.katas[kata.id].reviewing) {
-      resetKata(root, kata.file);
-      progress.startReview(kata.id);
-    }
-    return kata;
-  };
-  const [first] = progress.toReview(katas);
-  if (!first) {
+  // The order is fixed at the start, so `n` goes through all of them.
+  const queue = progress.toReview(katas);
+  if (queue.length === 0) {
     console.log(`Nothing to review. A kata comes back ${REVIEW_AFTER_DAYS} days after you finish it.`);
     return;
   }
-  const next = (kata) => {
-    const [following] = progress.toReview(katas).filter(({ id }) => id !== kata.id);
-    return following ? begin(following) : null;
+  const toReview = (kata) => progress.toReview([kata]).length > 0;
+  const next = (kata) => others(queue, kata).find(toReview);
+  const previous = (kata) => queue.slice(0, queue.indexOf(kata)).findLast(toReview);
+  const enter = (kata) => {
+    if (progress.data.katas[kata.id].reviewing) return;
+    resetKata(root, kata.file);
+    progress.startReview(kata.id);
   };
-  await open(katas, progress, begin(first), next);
+  await open(queue[0], { katas, progress, next, previous, enter });
 }
 
 const COMMANDS = { learn, review };

@@ -7,12 +7,12 @@ import * as screen from "./screen.js";
 
 // Shows one kata at a time, and runs its tests again each time you save.
 export class Session {
-  // `onNext(kata)` returns the kata to show after this one, or null at the end.
-  constructor({ root, katas, progress, onNext, input = process.stdin, output = process.stdout }) {
-    Object.assign(this, { root, katas, progress, onNext, input, output });
+  // `next(kata)` and `previous(kata)` return a kata, or undefined.
+  // `enter(kata)` prepares a kata before we show it. If it throws, we stay on the same kata.
+  constructor({ root, katas, progress, next, previous, enter, input = process.stdin, output = process.stdout }) {
+    Object.assign(this, { root, katas, progress, next, previous, enter, input, output });
     this.view = "tests"; // tests, hint, list, confirm or solution
     this.result = null; // null while the tests are running
-    this.finished = false;
   }
 
   async start(kata) {
@@ -20,6 +20,8 @@ export class Session {
     this.input.setEncoding("utf8");
     this.input.on("data", (key) => this.press(key));
     this.input.resume();
+    // When the terminal closes, the tests must stop too.
+    for (const signal of ["SIGHUP", "SIGTERM"]) process.once(signal, () => this.quit());
     this.show(kata);
     await new Promise((resolve) => (this.quit = resolve));
     this.running?.abort();
@@ -30,11 +32,11 @@ export class Session {
     this.output.write("\n");
   }
 
-  show(kata, notice = "") {
+  show(kata) {
+    clearTimeout(this.timer);
     this.kata = kata;
-    this.notice = notice;
+    this.notice = "";
     this.view = "tests";
-    this.progress.setCurrent(kata.id);
     this.watch();
     this.run();
   }
@@ -86,13 +88,23 @@ export class Session {
       this.view = "tests";
       return this.run();
     }
-    if (key === "n") return this.move(this.onNext(this.kata));
-    if (key === "p") return this.move(this.katas[this.katas.indexOf(this.kata) - 1] ?? this.kata);
+    if (key === "n") {
+      const done = this.progress.isDone(this.kata.id);
+      return this.move(this.next(this.kata), done ? "Nothing left to do here. Well done!" : "This is the last one.");
+    }
+    if (key === "p") return this.move(this.previous(this.kata), "This is the first one.");
   }
 
-  move(kata) {
-    if (kata) return this.show(kata);
-    this.notice = "There is nothing left to do here. Well done!";
+  move(kata, noKata) {
+    this.notice = noKata;
+    try {
+      if (kata) {
+        this.enter(kata);
+        return this.show(kata);
+      }
+    } catch (error) {
+      this.notice = error.message;
+    }
     this.view = "tests";
     this.draw();
   }

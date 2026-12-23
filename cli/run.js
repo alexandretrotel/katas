@@ -10,6 +10,7 @@ const TOO_SLOW = "The tests did not finish in 30 seconds. Is there a loop or a p
 // Runs a program in its own group, so we can stop it with all its children.
 function start(command, args, cwd, { signal, limit } = {}) {
   return new Promise((resolve, reject) => {
+    signal?.throwIfAborted();
     const child = spawn(command, args, { cwd, detached: true, stdio: ["ignore", "pipe", "pipe"] });
     let output = "";
     let errors = "";
@@ -29,6 +30,7 @@ function start(command, args, cwd, { signal, limit } = {}) {
     child.on("close", () => {
       clearTimeout(timer);
       signal?.removeEventListener("abort", stop);
+      if (signal?.aborted) return reject(signal.reason); // the output is not complete
       resolve({ output: stripVTControlCharacters(output), errors: stripVTControlCharacters(errors), timedOut });
     });
   });
@@ -122,11 +124,12 @@ export function isTodo(test) {
 const RUNNERS = { node: runNode, vitest: runVitest, cargo: runCargo };
 
 // → { tests: [{ name, ok, error }], problem } ; `problem` is set when no test could run.
+// Never rejects.
 export async function runKata(kata, signal) {
   try {
     return await RUNNERS[kata.kind](kata, signal);
   } catch (error) {
     if (error.code === "ENOENT") return { tests: [], problem: `Cannot find ${error.path}. Run: mise run setup` };
-    throw error;
+    return { tests: [], problem: error.message };
   }
 }

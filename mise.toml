@@ -9,11 +9,23 @@ rust = "1.100.1"
 description = "Install the packages (do this once)"
 run = "pnpm install"
 
+[tasks.learn]
+description = "Practice with live tests, and continue where you stopped"
+usage = 'arg "[folder]" help="Only one level or folder: basics, patterns/react..."'
+raw = true
+run = 'node cli/index.js learn $usage_folder'
+
+[tasks.review]
+description = "Do old katas again, from memory"
+usage = 'arg "[folder]" help="Only one level or folder: basics, patterns/react..."'
+raw = true
+run = 'node cli/index.js review $usage_folder'
+
 [tasks.kata]
-description = "Start a kata, for example: mise run kata basics/react 01"
+description = "Start one kata, for example: mise run kata basics/react 01"
 usage = '''
-arg "<folder>" help="basics/node, basics/rust, basics/react, internals/node..."
-arg "<kata>" help="The start of the file name: 01, s01, r01..."
+arg "<folder>" help="basics/node, basics/rust, basics/react, patterns/node, internals/node..."
+arg "<kata>" help="The start of the file name: 01, s01, k01..."
 '''
 raw = true
 run = '''

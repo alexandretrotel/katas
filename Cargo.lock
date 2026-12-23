@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "advanced-postgres"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
 name = "basics-rust"
 version = "0.1.0"
 dependencies = [
@@ -26,7 +33,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "internals-postgres"
+name = "intermediate-rust"
 version = "0.1.0"
 dependencies = [
  "tokio",
@@ -47,13 +54,6 @@ dependencies = [
  "libc",
  "wasi",
  "windows-sys",
-]
-
-[[package]]
-name = "patterns-rust"
-version = "0.1.0"
-dependencies = [
- "tokio",
 ]
 
 [[package]]

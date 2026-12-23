@@ -1,0 +1,16 @@
+{
+  "name": "basics-node",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#kata/*": {
+      "solutions": "./solutions/*",
+      "default": "./src/*"
+    }
+  },
+  "scripts": {
+    "kata": "sh -c 'node --test --watch test/$0*.test.ts'",
+    "test": "node --test 'test/*.test.ts'",
+    "test:solutions": "node --conditions=solutions --test 'test/*.test.ts'"
+  }
+}

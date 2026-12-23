@@ -28,31 +28,18 @@ Then start:
 mise run learn
 ```
 
-It opens the first kata and runs its tests each time you save:
-
-```text
-Katas (型)   12/105 done   ██░░░░░░░░░░░░░░░░░░
-
-katas/basics/node/src/02-fs.ts   4/7
-
-  ✓ readJson
-  ✗ size
-  ...
-
-[n] next   [p] previous   [h] hint   [s] solution   [l] list   [q] quit
-```
+It opens the first kata and runs its tests each time you save. When they pass, press `n` for the next one.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `mise run learn` | Continue where you stopped |
+| `mise run learn` | Open the first kata you have not finished |
 | `mise run learn basics/react` | Only one level or folder |
-| `mise run review` | Do again the katas you finished more than 3 days ago |
-| `mise run kata basics/node 01` | Only one kata, without the progress |
-| `mise run types` | Check the TypeScript types |
+| `mise run learn basics/node/01` | Only one kata |
+| `mise run typecheck` | Check the TypeScript types |
 
-Your progress is in `.progress.json`. Commit it with your answers. `review` empties a kata only when your answer is in git.
+The katas you finished are in `.progress`. Commit it with your answers.
 
 ## Katas
 
@@ -75,7 +62,13 @@ In each folder, go in order: the katas get harder. Do the basics first, then int
 1. Open the file in `src/`. The top lists the useful APIs, but not where to use them.
 2. Replace each `TODO` until the tests pass.
 3. Stuck? Read the docs first, then look at the same file in `solutions/`.
-4. Do it again from memory a few days later, with `mise run review`. This is how you really learn it.
+4. Do it again from memory a few days later. This is how you really learn it.
+
+To empty a kata, commit your answer, then take the first version back:
+
+```bash
+git restore --source origin/main katas/basics/node/src/01-path.ts
+```
 
 Turn off AI autocomplete in your editor for this folder.
 

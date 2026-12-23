@@ -1,4 +1,4 @@
-# Katas
+# Katas (型)
 
 Small coding exercises to do by hand. The goal is to know the common APIs so well that you understand them as soon as you see them in a project.
 

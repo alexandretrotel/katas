@@ -1,5 +1,4 @@
 {
-  // Code that Node.js runs directly.
   "extends": "./base.json",
   "compilerOptions": {
     "module": "nodenext",

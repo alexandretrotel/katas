@@ -1,5 +1,4 @@
 {
-  // Code for the browser: the DOM, JSX, and no Node.js types.
   "extends": "./base.json",
   "compilerOptions": {
     "module": "preserve",

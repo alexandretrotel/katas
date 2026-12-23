@@ -1,5 +1,4 @@
 {
-  // The strict rules, the same everywhere. Node.js and Vite run the files: tsrs only checks the types.
   "compilerOptions": {
     "target": "esnext",
     "lib": ["esnext"],
@@ -12,7 +11,6 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
 
-    // Only syntax that Node.js can remove: no enum, and "import type" for the types.
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true,

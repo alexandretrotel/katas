@@ -13,10 +13,16 @@ One file = one kata. It takes 10 minutes at most, and each function is independe
 
 Turn off AI autocomplete in your editor for this folder.
 
-You need Node.js and Rust. From the root of the repo:
+You need Node.js, pnpm and Rust. From the root of the repo, install the packages once:
 
 ```bash
-cd node && npm run kata 01
+pnpm install
+```
+
+Then start a kata:
+
+```bash
+cd node && pnpm kata 01
 ```
 
 ```bash
@@ -24,20 +30,20 @@ cd rust && cargo test --test 's01*'
 ```
 
 ```bash
-cd react && npm install && npm run kata 01
+cd react && pnpm kata 01
 ```
 
 The `internals/` katas work the same way, from their own folder:
 
 ```bash
-cd internals/react && npm run kata r01
+cd internals/react && pnpm kata r01
 ```
 
 ```bash
 cd internals/postgres && cargo test --test 'p01*'
 ```
 
-With npm, the test runs again each time you save. With Cargo, a kata you have not done yet fails with `not yet implemented`. This is normal.
+With pnpm, the test runs again each time you save. With Cargo, a kata you have not done yet fails with `not yet implemented`. This is normal.
 
 ## Two levels
 

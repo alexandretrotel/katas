@@ -23,7 +23,11 @@ cd node && npm run kata 01
 cd rust && cargo test --test 's01*'
 ```
 
-The katas about my articles work the same way, from their own folder:
+```bash
+cd react && npm install && npm run kata 01
+```
+
+The `internals/` katas work the same way, from their own folder:
 
 ```bash
 cd internals/react && npm run kata r01
@@ -34,6 +38,11 @@ cd internals/postgres && cargo test --test 'p01*'
 ```
 
 With npm, the test runs again each time you save. With Cargo, a kata you have not done yet fails with `not yet implemented`. This is normal.
+
+## Two levels
+
+- **Basics:** `node/`, `rust/` and `react/`. The APIs you use every day, from the easiest kata to the hardest.
+- **Advanced:** `internals/`. How Node, React and Postgres work inside.
 
 ## Node.js (`node/`)
 
@@ -54,6 +63,17 @@ With npm, the test runs again each time you save. With Cargo, a kata you have no
 | c01 → c05 | threads, channels, Mutex / RwLock, atomics, Condvar |
 | c06 | a tiny async runtime with only the std (the bridge to Tokio) |
 | t01 → t08 | Tokio: tasks, time, channels, limits, clean shutdown, blocking code, io, TCP |
+
+## React (`react/`)
+
+| Kata | Topic |
+| --- | --- |
+| 01 → 02 | JSX, props and children |
+| 03 → 06 | useState, immutable state, events and forms, computed values and shared state |
+| 07 → 09 | useEffect, useRef, fetching data |
+| 10 → 12 | custom hooks, useReducer, context |
+| 13 → 14 | memo / useMemo / useCallback, Suspense and error boundaries |
+| 15 → 16 | actions (forms, optimistic updates), useId, portals, external stores |
 
 ## Internals (`internals/`)
 
@@ -92,4 +112,4 @@ These katas come from the articles on [alexandretrotel.org](https://www.alexandr
 
 ## Where to start
 
-Do one Node kata and one Rust kata per day, in order. Keep the `internals/` folder for after the basics.
+Do one or two katas per day, in order: Node, Rust, React, or a mix. When you know the basics, move to `internals/`. For example, do all of `react/` before `internals/react/`.

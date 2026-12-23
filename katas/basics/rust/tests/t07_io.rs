@@ -12,8 +12,15 @@ async fn test_read_both() {
     let dir = temp("both");
     fs::write(dir.join("a"), "one").unwrap();
     fs::write(dir.join("b"), "two").unwrap();
-    assert_eq!(read_both(&dir.join("a"), &dir.join("b")).await.unwrap(), "onetwo");
-    assert!(read_both(&dir.join("a"), &dir.join("missing")).await.is_err());
+    assert_eq!(
+        read_both(&dir.join("a"), &dir.join("b")).await.unwrap(),
+        "onetwo"
+    );
+    assert!(
+        read_both(&dir.join("a"), &dir.join("missing"))
+            .await
+            .is_err()
+    );
 }
 #[tokio::test]
 async fn test_write_lines() {
@@ -23,7 +30,10 @@ async fn test_write_lines() {
 }
 #[tokio::test]
 async fn test_read_lines() {
-    assert_eq!(read_lines("one\ntwo".as_bytes()).await.unwrap(), ["one", "two"]);
+    assert_eq!(
+        read_lines("one\ntwo".as_bytes()).await.unwrap(),
+        ["one", "two"]
+    );
 }
 #[tokio::test]
 async fn test_copy() {

@@ -13,7 +13,10 @@ fn test_next_message() {
 }
 #[test]
 fn test_message_types() {
-    assert_eq!(message_types(b"T\0\0\0\x04D\0\0\0\x05xC\0\0\0\x04Z\0\0\0\x05I"), "TDCZ");
+    assert_eq!(
+        message_types(b"T\0\0\0\x04D\0\0\0\x05xC\0\0\0\x04Z\0\0\0\x05I"),
+        "TDCZ"
+    );
 }
 #[test]
 fn test_transaction_state() {

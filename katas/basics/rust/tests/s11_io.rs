@@ -10,7 +10,10 @@ fn test_first_line() {
 }
 #[test]
 fn test_count_matches() {
-    assert_eq!(count_matches("err 1\nok\nerr 2".as_bytes(), "err").unwrap(), 2);
+    assert_eq!(
+        count_matches("err 1\nok\nerr 2".as_bytes(), "err").unwrap(),
+        2
+    );
 }
 #[test]
 fn test_write_list() {

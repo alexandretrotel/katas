@@ -24,7 +24,9 @@ impl Order {
     ///   anything else → Err with the event we refused
     pub fn apply(self, event: Event) -> Result<Order, Event> {
         match (self, event) {
-            (Order::Cart { items }, Event::Pay { receipt }) if !items.is_empty() => Ok(Order::Paid { items, receipt }),
+            (Order::Cart { items }, Event::Pay { receipt }) if !items.is_empty() => {
+                Ok(Order::Paid { items, receipt })
+            }
             (Order::Paid { .. }, Event::Ship { tracking }) => Ok(Order::Shipped { tracking }),
             (Order::Cart { .. } | Order::Paid { .. }, Event::Cancel) => Ok(Order::Canceled),
             (_, event) => Err(event),

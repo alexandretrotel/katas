@@ -29,5 +29,7 @@ pub fn file_name(relation: u32, segment: u64) -> String {
 /// at a multiple of its alignment: bigint = (8, 8), boolean = (1, 1).
 /// bigint, boolean, bigint → 24, with 7 bytes lost in padding.
 pub fn row_size(columns: &[(usize, usize)]) -> usize {
-    columns.iter().fold(0, |offset, (size, align)| offset.next_multiple_of(*align) + size)
+    columns.iter().fold(0, |offset, (size, align)| {
+        offset.next_multiple_of(*align) + size
+    })
 }

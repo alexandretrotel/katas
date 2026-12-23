@@ -41,9 +41,16 @@ fn test_child_of() {
 #[test]
 fn test_parent_name() {
     let parent = Rc::new("Ann".to_string());
-    let child = Child { parent: Rc::downgrade(&parent) };
+    let child = Child {
+        parent: Rc::downgrade(&parent),
+    };
     assert_eq!(parent_name(&child).as_deref(), Some("Ann"));
     drop(parent);
     assert_eq!(parent_name(&child), None);
-    assert_eq!(parent_name(&Child { parent: Weak::new() }), None);
+    assert_eq!(
+        parent_name(&Child {
+            parent: Weak::new()
+        }),
+        None
+    );
 }

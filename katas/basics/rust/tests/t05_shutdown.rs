@@ -13,7 +13,9 @@ async fn test_worker_stop() {
     }
     sleep(Duration::from_millis(10)).await;
     let _ = stop.send(true);
-    let done = timeout(Duration::from_secs(1), worker).await.expect("the worker does not stop");
+    let done = timeout(Duration::from_secs(1), worker)
+        .await
+        .expect("the worker does not stop");
     assert_eq!(done.unwrap(), [1, 2, 3]);
 }
 #[tokio::test(start_paused = true)]
@@ -30,7 +32,11 @@ async fn test_announce() {
 #[tokio::test(start_paused = true)]
 async fn test_wait_signal() {
     let signal = Notify::new();
-    assert!(timeout(Duration::from_millis(50), wait_signal(&signal)).await.is_err());
+    assert!(
+        timeout(Duration::from_millis(50), wait_signal(&signal))
+            .await
+            .is_err()
+    );
     signal.notify_one();
     assert_eq!(wait_signal(&signal).await, "go");
 }

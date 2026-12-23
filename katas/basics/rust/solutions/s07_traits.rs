@@ -31,7 +31,10 @@ impl FromStr for Rgb {
     type Err = String;
 
     fn from_str(text: &str) -> Result<Self, Self::Err> {
-        let hex = text.strip_prefix('#').filter(|h| h.len() == 6).ok_or("invalid color")?;
+        let hex = text
+            .strip_prefix('#')
+            .filter(|h| h.len() == 6)
+            .ok_or("invalid color")?;
         let channel = |i| {
             let digits = hex.get(i..i + 2).ok_or("invalid color")?;
             u8::from_str_radix(digits, 16).map_err(|_| "invalid color")

@@ -1,7 +1,10 @@
 use basics_rust::s13_matching::*;
 
 fn set() -> Command {
-    Command::Set { key: "a".into(), value: "1".into() }
+    Command::Set {
+        key: "a".into(),
+        value: "1".into(),
+    }
 }
 #[test]
 fn test_parse() {
@@ -23,7 +26,10 @@ fn test_key() {
 }
 #[test]
 fn test_status_kind() {
-    assert_eq!([204, 404, 500, 302].map(status_kind), ["ok", "client", "server", "other"]);
+    assert_eq!(
+        [204, 404, 500, 302].map(status_kind),
+        ["ok", "client", "server", "other"]
+    );
 }
 #[test]
 fn test_domain() {

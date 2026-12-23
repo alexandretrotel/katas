@@ -23,8 +23,10 @@ pub async fn together() -> String {
 
 /// Any number of 100 ms fetches, one task per name. Keeps the input order.
 pub async fn fetch_all(names: Vec<String>) -> Vec<String> {
-    let handles: Vec<_> =
-        names.into_iter().map(|name| tokio::spawn(async move { fetch(&name, 100).await })).collect();
+    let handles: Vec<_> = names
+        .into_iter()
+        .map(|name| tokio::spawn(async move { fetch(&name, 100).await }))
+        .collect();
     let mut results = Vec::new();
     for handle in handles {
         results.push(handle.await.unwrap());

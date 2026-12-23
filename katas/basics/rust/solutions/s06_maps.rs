@@ -35,5 +35,8 @@ pub fn common(a: &[i32], b: &[i32]) -> Vec<i32> {
 
 /// The events with an hour between `from` and `to` (both included), in order.
 pub fn between(events: &BTreeMap<u32, String>, from: u32, to: u32) -> Vec<&str> {
-    events.range(from..=to).map(|(_, name)| name.as_str()).collect()
+    events
+        .range(from..=to)
+        .map(|(_, name)| name.as_str())
+        .collect()
 }

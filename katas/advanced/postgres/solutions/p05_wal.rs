@@ -19,7 +19,12 @@ pub fn format_lsn(lsn: u64) -> String {
 /// The pg_wal file that contains this LSN. A segment is 16 MB (1 << 24 bytes).
 /// Name = timeline, high half of the LSN, segment number in that half: 3 × 8 hex digits.
 pub fn segment_name(timeline: u32, lsn: u64) -> String {
-    format!("{:08X}{:08X}{:08X}", timeline, lsn >> 32, (lsn as u32) >> 24)
+    format!(
+        "{:08X}{:08X}{:08X}",
+        timeline,
+        lsn >> 32,
+        (lsn as u32) >> 24
+    )
 }
 
 pub struct Record {

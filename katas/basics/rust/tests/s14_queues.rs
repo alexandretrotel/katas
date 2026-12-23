@@ -19,7 +19,10 @@ fn test_next_server() {
 }
 #[test]
 fn test_by_priority() {
-    assert_eq!(by_priority(vec![(1, "low"), (9, "high"), (5, "medium")]), ["high", "medium", "low"]);
+    assert_eq!(
+        by_priority(vec![(1, "low"), (9, "high"), (5, "medium")]),
+        ["high", "medium", "low"]
+    );
 }
 #[test]
 fn test_next_timer() {

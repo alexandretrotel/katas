@@ -31,7 +31,10 @@ pub struct Cache {
 impl Cache {
     /// &self and not &mut self: the lock lets you change the data.
     pub fn set(&self, key: &str, value: &str) {
-        self.data.write().unwrap().insert(key.to_string(), value.to_string());
+        self.data
+            .write()
+            .unwrap()
+            .insert(key.to_string(), value.to_string());
     }
 
     /// Clones the value to release the lock right away.

@@ -26,7 +26,10 @@ impl Gate {
     pub fn wait_at_most(&self, ms: u64) -> bool {
         let guard = self.open.lock().unwrap();
         let limit = Duration::from_millis(ms);
-        let (open, _) = self.changed.wait_timeout_while(guard, limit, |open| !*open).unwrap();
+        let (open, _) = self
+            .changed
+            .wait_timeout_while(guard, limit, |open| !*open)
+            .unwrap();
         *open
     }
 }

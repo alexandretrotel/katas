@@ -36,12 +36,17 @@ async fn test_sum_politely() {
         }
     });
     assert_eq!(sum_politely(&[1; 100], 10).await, 100);
-    assert!(turns.load(Ordering::Relaxed) >= 5, "the other tasks could not move forward");
+    assert!(
+        turns.load(Ordering::Relaxed) >= 5,
+        "the other tasks could not move forward"
+    );
 }
 #[tokio::test]
 async fn test_record() {
     let counter = Arc::new(Mutex::new(0));
-    let tasks: Vec<_> = (0..5).map(|_| tokio::spawn(record(counter.clone()))).collect();
+    let tasks: Vec<_> = (0..5)
+        .map(|_| tokio::spawn(record(counter.clone())))
+        .collect();
     for task in tasks {
         task.await.unwrap();
     }
@@ -50,6 +55,9 @@ async fn test_record() {
 #[tokio::test]
 async fn test_record_slowly() {
     let counter = Arc::new(tokio::sync::Mutex::new(0));
-    tokio::join!(record_slowly(counter.clone()), record_slowly(counter.clone()));
+    tokio::join!(
+        record_slowly(counter.clone()),
+        record_slowly(counter.clone())
+    );
     assert_eq!(*counter.lock().await, 2);
 }

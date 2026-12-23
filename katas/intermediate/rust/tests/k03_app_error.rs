@@ -9,7 +9,10 @@ fn file(name: &str, content: &str) -> PathBuf {
     path
 }
 fn parse_error() -> AppError {
-    AppError::Parse { line: 2, source: "x".parse::<i32>().unwrap_err() }
+    AppError::Parse {
+        line: 2,
+        source: "x".parse::<i32>().unwrap_err(),
+    }
 }
 #[test]
 fn test_display() {
@@ -29,9 +32,15 @@ fn test_from() {
 #[test]
 fn test_sum_file() {
     assert_eq!(sum_file(&file("ok", "1\n2\n-5\n")).unwrap(), -2);
-    assert!(matches!(sum_file(&file("bad", "1\nx\n")), Err(AppError::Parse { line: 2, .. })));
+    assert!(matches!(
+        sum_file(&file("bad", "1\nx\n")),
+        Err(AppError::Parse { line: 2, .. })
+    ));
     assert!(matches!(sum_file(&file("empty", "")), Err(AppError::Empty)));
-    assert!(matches!(sum_file(&PathBuf::from("/no/such/file")), Err(AppError::Io(_))));
+    assert!(matches!(
+        sum_file(&PathBuf::from("/no/such/file")),
+        Err(AppError::Io(_))
+    ));
 }
 #[test]
 fn test_full_message() {
@@ -47,6 +56,12 @@ fn test_full_message() {
             self.1.as_ref().map(|e| e.as_ref() as _)
         }
     }
-    let error = Layer("app", Some(Box::new(Layer("network", Some(Box::new(Layer("timeout", None)))))));
+    let error = Layer(
+        "app",
+        Some(Box::new(Layer(
+            "network",
+            Some(Box::new(Layer("timeout", None))),
+        ))),
+    );
     assert_eq!(full_message(&error), "app: network: timeout");
 }

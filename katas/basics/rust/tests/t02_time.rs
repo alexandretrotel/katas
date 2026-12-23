@@ -19,7 +19,13 @@ async fn test_fastest() {
 #[tokio::test(start_paused = true)]
 async fn test_retry() {
     let start = Instant::now();
-    let third = |n| if n == 3 { Ok("ok".to_string()) } else { Err(format!("failure {n}")) };
+    let third = |n| {
+        if n == 3 {
+            Ok("ok".to_string())
+        } else {
+            Err(format!("failure {n}"))
+        }
+    };
     assert_eq!(retry(5, third).await, Ok("ok".into()));
     assert_eq!(start.elapsed().as_millis() / 100, 2);
     assert_eq!(retry(2, third).await, Err("failure 2".into()));

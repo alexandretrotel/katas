@@ -11,5 +11,9 @@ async fn test_as_completed() {
 async fn test_limited() {
     let start = Instant::now();
     limited(6, 2).await;
-    assert_eq!(start.elapsed().as_millis() / 100, 3, "6 jobs of 100 ms, 2 at a time = 300 ms");
+    assert_eq!(
+        start.elapsed().as_millis() / 100,
+        3,
+        "6 jobs of 100 ms, 2 at a time = 300 ms"
+    );
 }

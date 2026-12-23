@@ -24,6 +24,11 @@ pub fn count(mode: &Mode, input: impl BufRead) -> io::Result<usize> {
 ///   bad arguments → writes the message in `errors`, code 2
 ///   Help → writes "usage: count [-l | -w]" in `output`, code 0
 ///   Lines or Words → writes the number in `output`, code 0
-pub fn run(args: &[&str], input: impl BufRead, mut output: impl Write, mut errors: impl Write) -> io::Result<i32> {
+pub fn run(
+    args: &[&str],
+    input: impl BufRead,
+    mut output: impl Write,
+    mut errors: impl Write,
+) -> io::Result<i32> {
     todo!()
 }

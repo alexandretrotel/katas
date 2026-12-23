@@ -18,7 +18,10 @@ fn test_thread_waker() {
     Arc::new(ThreadWaker(thread::current())).wake();
     let start = std::time::Instant::now();
     thread::park_timeout(Duration::from_secs(2));
-    assert!(start.elapsed() < Duration::from_secs(1), "the thread did not wake up");
+    assert!(
+        start.elapsed() < Duration::from_secs(1),
+        "the thread did not wake up"
+    );
 }
 #[test]
 fn test_block_on() {

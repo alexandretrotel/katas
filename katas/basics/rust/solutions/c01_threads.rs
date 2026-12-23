@@ -4,7 +4,10 @@ use std::thread;
 /// Computes `work(n)` for each n, each one in its own thread. Keeps the input order.
 /// Be careful: start ALL the threads before the first join.
 pub fn parallel_map(numbers: Vec<u64>, work: fn(u64) -> u64) -> Vec<u64> {
-    let handles: Vec<_> = numbers.into_iter().map(|n| thread::spawn(move || work(n))).collect();
+    let handles: Vec<_> = numbers
+        .into_iter()
+        .map(|n| thread::spawn(move || work(n)))
+        .collect();
     handles.into_iter().map(|h| h.join().unwrap()).collect()
 }
 

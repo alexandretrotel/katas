@@ -46,7 +46,9 @@ pub struct Child {
 
 /// A child linked to `parent`, but it does not own it.
 pub fn child_of(parent: &Rc<String>) -> Child {
-    Child { parent: Rc::downgrade(parent) }
+    Child {
+        parent: Rc::downgrade(parent),
+    }
 }
 
 /// The name of the parent, if it still exists.

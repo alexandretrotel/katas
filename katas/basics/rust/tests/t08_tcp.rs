@@ -14,7 +14,9 @@ async fn ping(client: &mut TcpStream) -> String {
 #[tokio::test]
 async fn test_echo() {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-    let mut client = TcpStream::connect(listener.local_addr().unwrap()).await.unwrap();
+    let mut client = TcpStream::connect(listener.local_addr().unwrap())
+        .await
+        .unwrap();
     let (socket, _) = listener.accept().await.unwrap();
     tokio::spawn(echo(socket));
     assert_eq!(ping(&mut client).await, "ping");
@@ -38,7 +40,10 @@ async fn test_request() {
         let (mut socket, _) = listener.accept().await.unwrap();
         let mut text = String::new();
         socket.read_to_string(&mut text).await.unwrap();
-        socket.write_all(format!("got {text}").as_bytes()).await.unwrap();
+        socket
+            .write_all(format!("got {text}").as_bytes())
+            .await
+            .unwrap();
     });
     assert_eq!(request(address, "hello").await.unwrap(), "got hello");
 }

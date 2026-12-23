@@ -16,7 +16,11 @@ pub struct Pool {
 impl Pool {
     /// An empty pool that lends at most `max` connections.
     pub fn new(max: usize) -> Self {
-        Pool { permits: Semaphore::new(max), idle: Mutex::new(Vec::new()), opened: AtomicU32::new(0) }
+        Pool {
+            permits: Semaphore::new(max),
+            idle: Mutex::new(Vec::new()),
+            opened: AtomicU32::new(0),
+        }
     }
 
     /// How many connections did we open since the start?

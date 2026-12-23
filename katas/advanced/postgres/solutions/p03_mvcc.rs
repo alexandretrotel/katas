@@ -24,8 +24,14 @@ pub fn parse_snapshot(text: &str) -> Option<Snapshot> {
     let xmin = parts.next()?.parse().ok()?;
     let xmax = parts.next()?.parse().ok()?;
     let ids = parts.next()?.split(',').filter(|id| !id.is_empty());
-    let running = ids.map(|id| id.parse().ok()).collect::<Option<Vec<u32>>>()?;
-    Some(Snapshot { xmin, xmax, running })
+    let running = ids
+        .map(|id| id.parse().ok())
+        .collect::<Option<Vec<u32>>>()?;
+    Some(Snapshot {
+        xmin,
+        xmax,
+        running,
+    })
 }
 
 /// Was the transaction finished when we took the snapshot?
@@ -36,7 +42,8 @@ pub fn is_finished(snapshot: &Snapshot, xid: u32) -> bool {
 
 /// Visible if xmin is finished, and xmax is 0 or not finished.
 pub fn is_visible(snapshot: &Snapshot, version: &Version) -> bool {
-    is_finished(snapshot, version.xmin) && (version.xmax == 0 || !is_finished(snapshot, version.xmax))
+    is_finished(snapshot, version.xmin)
+        && (version.xmax == 0 || !is_finished(snapshot, version.xmax))
 }
 
 /// An UPDATE by the transaction `xid`: marks the last version as replaced,
@@ -45,5 +52,9 @@ pub fn update(versions: &mut Vec<Version>, xid: u32, name: &'static str) {
     if let Some(last) = versions.last_mut() {
         last.xmax = xid;
     }
-    versions.push(Version { xmin: xid, xmax: 0, name });
+    versions.push(Version {
+        xmin: xid,
+        xmax: 0,
+        name,
+    });
 }

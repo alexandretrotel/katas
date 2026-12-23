@@ -16,7 +16,10 @@ pub struct Buffers {
 impl Buffers {
     // given
     pub fn new(size: usize) -> Self {
-        Buffers { slots: vec![Slot::default(); size], hand: 0 }
+        Buffers {
+            slots: vec![Slot::default(); size],
+            hand: 0,
+        }
     }
 
     /// Is the page in the cache? If yes, usage + 1 (5 at most) and true.
@@ -50,7 +53,10 @@ impl Buffers {
             return true;
         }
         let index = self.evict();
-        self.slots[index] = Slot { page: Some(page), usage: 1 };
+        self.slots[index] = Slot {
+            page: Some(page),
+            usage: 1,
+        };
         false
     }
 }

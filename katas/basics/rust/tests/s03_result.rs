@@ -18,12 +18,21 @@ fn test_parse_valid() {
 #[test]
 fn test_from() {
     let error = "x".parse::<i32>().unwrap_err();
-    assert_eq!(ConfigError::from(error.clone()), ConfigError::Invalid(error));
+    assert_eq!(
+        ConfigError::from(error.clone()),
+        ConfigError::Invalid(error)
+    );
 }
 #[test]
 fn test_read_port() {
     let config = |v: &str| HashMap::from([("port".to_string(), v.to_string())]);
     assert_eq!(read_port(&config("80")), Ok(80));
-    assert!(matches!(read_port(&config("x")), Err(ConfigError::Invalid(_))));
-    assert_eq!(read_port(&HashMap::new()), Err(ConfigError::Missing("port".into())));
+    assert!(matches!(
+        read_port(&config("x")),
+        Err(ConfigError::Invalid(_))
+    ));
+    assert_eq!(
+        read_port(&HashMap::new()),
+        Err(ConfigError::Missing("port".into()))
+    );
 }

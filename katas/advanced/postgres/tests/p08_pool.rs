@@ -15,7 +15,16 @@ async fn test_reuse() {
 async fn test_limit() {
     let pool = Pool::new(2);
     let start = Instant::now();
-    tokio::join!(pool.query(100), pool.query(100), pool.query(100), pool.query(100));
-    assert_eq!(start.elapsed().as_millis() / 100, 2, "4 queries of 100 ms on 2 connections = 200 ms");
+    tokio::join!(
+        pool.query(100),
+        pool.query(100),
+        pool.query(100),
+        pool.query(100)
+    );
+    assert_eq!(
+        start.elapsed().as_millis() / 100,
+        2,
+        "4 queries of 100 ms on 2 connections = 200 ms"
+    );
     assert_eq!(pool.opened(), 2);
 }

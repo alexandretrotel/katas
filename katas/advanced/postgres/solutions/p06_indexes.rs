@@ -20,12 +20,20 @@ pub fn scan_from(index: &[(&str, Ctid)], key: &str) -> Vec<Ctid> {
 /// so partition_point for the start, then take_while.
 pub fn cities_of<'a>(index: &[(&'a str, &'a str)], country: &str) -> Vec<&'a str> {
     let start = index.partition_point(|(c, _)| *c < country);
-    index[start..].iter().take_while(|(c, _)| *c == country).map(|(_, city)| *city).collect()
+    index[start..]
+        .iter()
+        .take_while(|(c, _)| *c == country)
+        .map(|(_, city)| *city)
+        .collect()
 }
 
 /// WHERE city = x alone: the cities are in many places, you must read EVERYTHING.
 /// Returns (number of entries read, countries found).
 pub fn countries_with<'a>(index: &[(&'a str, &'a str)], city: &str) -> (usize, Vec<&'a str>) {
-    let countries = index.iter().filter(|(_, c)| *c == city).map(|(country, _)| *country).collect();
+    let countries = index
+        .iter()
+        .filter(|(_, c)| *c == city)
+        .map(|(country, _)| *country)
+        .collect();
     (index.len(), countries)
 }

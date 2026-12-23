@@ -7,7 +7,11 @@ pub fn sum_even_squares(numbers: &[i32]) -> i32 {
 
 /// ["a", "b"] → ["1. a", "2. b"]
 pub fn numbered(items: &[&str]) -> Vec<String> {
-    items.iter().enumerate().map(|(i, item)| format!("{}. {item}", i + 1)).collect()
+    items
+        .iter()
+        .enumerate()
+        .map(|(i, item)| format!("{}. {item}", i + 1))
+        .collect()
 }
 
 /// Dot product: [1, 2] · [3, 4] = 11
@@ -27,7 +31,10 @@ pub fn first_negative(numbers: &[i32]) -> Option<usize> {
 
 /// All the words of all the lines.
 pub fn all_words<'a>(lines: &[&'a str]) -> Vec<&'a str> {
-    lines.iter().flat_map(|line| line.split_whitespace()).collect()
+    lines
+        .iter()
+        .flat_map(|line| line.split_whitespace())
+        .collect()
 }
 
 /// The items up to the first 0 (not included).

@@ -15,12 +15,20 @@ fn test_format_lsn() {
 #[test]
 fn test_segment_name() {
     assert_eq!(segment_name(1, 0x0151_D1A8), "000000010000000000000001");
-    assert_eq!(segment_name(1, (2 << 32) + 0xFF00_0000), "0000000100000002000000FF");
+    assert_eq!(
+        segment_name(1, (2 << 32) + 0xFF00_0000),
+        "0000000100000002000000FF"
+    );
 }
 #[test]
 fn test_replay() {
     let record = |lsn, key, value| Record { lsn, key, value };
-    let wal = [record(1, "a", 1), record(2, "a", 2), record(3, "b", 3), record(4, "a", 4)];
+    let wal = [
+        record(1, "a", 1),
+        record(2, "a", 2),
+        record(3, "b", 3),
+        record(4, "a", 4),
+    ];
     let mut pages = HashMap::from([("a", 9)]);
     replay(&mut pages, &wal[..3], 3);
     assert_eq!(pages, HashMap::from([("a", 9), ("b", 3)]));

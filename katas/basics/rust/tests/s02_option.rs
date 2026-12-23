@@ -12,7 +12,10 @@ fn test_parse_age() {
 }
 #[test]
 fn test_adult() {
-    assert_eq!((adult(Some(18)), adult(Some(17)), adult(None)), (Some(18), None, None));
+    assert_eq!(
+        (adult(Some(18)), adult(Some(17)), adult(None)),
+        (Some(18), None, None)
+    );
 }
 #[test]
 fn test_display_name() {

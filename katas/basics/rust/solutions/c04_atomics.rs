@@ -27,7 +27,8 @@ impl StopFlag {
 }
 
 /// A global table { "js": "JavaScript", "rs": "Rust" }, built on the first read.
-static LANGUAGES: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| HashMap::from([("js", "JavaScript"), ("rs", "Rust")]));
+static LANGUAGES: LazyLock<HashMap<&str, &str>> =
+    LazyLock::new(|| HashMap::from([("js", "JavaScript"), ("rs", "Rust")]));
 
 /// "rs" → Some("Rust"), read from LANGUAGES.
 pub fn language(extension: &str) -> Option<&'static str> {

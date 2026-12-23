@@ -9,7 +9,10 @@ pub mod k02_builder;
 pub mod k03_app_error;
 #[cfg_attr(feature = "solutions", path = "../solutions/k04_state_machine.rs")]
 pub mod k04_state_machine;
-#[cfg_attr(feature = "solutions", path = "../solutions/k05_dependency_injection.rs")]
+#[cfg_attr(
+    feature = "solutions",
+    path = "../solutions/k05_dependency_injection.rs"
+)]
 pub mod k05_dependency_injection;
 #[cfg_attr(feature = "solutions", path = "../solutions/k06_mini_cli.rs")]
 pub mod k06_mini_cli;

@@ -29,11 +29,17 @@ fn test_system_clock() {
 fn test_rate_limiter() {
     let time = Rc::new(Cell::new(100));
     let mut limiter = RateLimiter::new(FakeClock(time.clone()), 2, 10);
-    assert_eq!([limiter.allow(), limiter.allow(), limiter.allow()], [true, true, false]);
+    assert_eq!(
+        [limiter.allow(), limiter.allow(), limiter.allow()],
+        [true, true, false]
+    );
     time.set(109);
     assert!(!limiter.allow());
     time.set(110);
-    assert_eq!([limiter.allow(), limiter.allow(), limiter.allow()], [true, true, false]);
+    assert_eq!(
+        [limiter.allow(), limiter.allow(), limiter.allow()],
+        [true, true, false]
+    );
 }
 #[test]
 fn test_notify_all() {

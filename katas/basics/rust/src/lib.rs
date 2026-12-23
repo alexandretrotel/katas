@@ -1,6 +1,18 @@
 // Nothing to do here: this file declares one module per kata.
 #![allow(unused, clippy::all)]
 
+#[cfg_attr(feature = "solutions", path = "../solutions/c01_threads.rs")]
+pub mod c01_threads;
+#[cfg_attr(feature = "solutions", path = "../solutions/c02_channels.rs")]
+pub mod c02_channels;
+#[cfg_attr(feature = "solutions", path = "../solutions/c03_shared_state.rs")]
+pub mod c03_shared_state;
+#[cfg_attr(feature = "solutions", path = "../solutions/c04_atomics.rs")]
+pub mod c04_atomics;
+#[cfg_attr(feature = "solutions", path = "../solutions/c05_condvar.rs")]
+pub mod c05_condvar;
+#[cfg_attr(feature = "solutions", path = "../solutions/c06_mini_runtime.rs")]
+pub mod c06_mini_runtime;
 #[cfg_attr(feature = "solutions", path = "../solutions/s01_strings.rs")]
 pub mod s01_strings;
 #[cfg_attr(feature = "solutions", path = "../solutions/s02_option.rs")]
@@ -29,18 +41,6 @@ pub mod s12_process_time;
 pub mod s13_matching;
 #[cfg_attr(feature = "solutions", path = "../solutions/s14_queues.rs")]
 pub mod s14_queues;
-#[cfg_attr(feature = "solutions", path = "../solutions/c01_threads.rs")]
-pub mod c01_threads;
-#[cfg_attr(feature = "solutions", path = "../solutions/c02_channels.rs")]
-pub mod c02_channels;
-#[cfg_attr(feature = "solutions", path = "../solutions/c03_shared_state.rs")]
-pub mod c03_shared_state;
-#[cfg_attr(feature = "solutions", path = "../solutions/c04_atomics.rs")]
-pub mod c04_atomics;
-#[cfg_attr(feature = "solutions", path = "../solutions/c05_condvar.rs")]
-pub mod c05_condvar;
-#[cfg_attr(feature = "solutions", path = "../solutions/c06_mini_runtime.rs")]
-pub mod c06_mini_runtime;
 #[cfg_attr(feature = "solutions", path = "../solutions/t01_tasks.rs")]
 pub mod t01_tasks;
 #[cfg_attr(feature = "solutions", path = "../solutions/t02_time.rs")]

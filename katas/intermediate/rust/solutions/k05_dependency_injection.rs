@@ -13,7 +13,10 @@ pub struct SystemClock;
 
 impl Clock for SystemClock {
     fn now(&self) -> u64 {
-        SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs()
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_secs()
     }
 }
 
@@ -28,7 +31,12 @@ pub struct RateLimiter<C: Clock> {
 impl<C: Clock> RateLimiter<C> {
     /// A limiter with no calls yet.
     pub fn new(clock: C, max: usize, window: u64) -> Self {
-        RateLimiter { clock, max, window, calls: VecDeque::new() }
+        RateLimiter {
+            clock,
+            max,
+            window,
+            calls: VecDeque::new(),
+        }
     }
 
     /// Removes the calls that are `window` seconds old or more.
@@ -53,5 +61,8 @@ pub trait Notifier {
 /// Sends the text with every notifier (email, SMS...), and returns the errors.
 /// `dyn` because the list has different types.
 pub fn notify_all(notifiers: &[Box<dyn Notifier>], text: &str) -> Vec<String> {
-    notifiers.iter().filter_map(|notifier| notifier.send(text).err()).collect()
+    notifiers
+        .iter()
+        .filter_map(|notifier| notifier.send(text).err())
+        .collect()
 }

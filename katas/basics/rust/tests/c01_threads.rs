@@ -10,7 +10,10 @@ fn test_parallel_map() {
         n * 2
     };
     assert_eq!(parallel_map(vec![1, 2, 3, 4], slow_double), [2, 4, 6, 8]);
-    assert!(start.elapsed() < Duration::from_millis(300), "the threads run one after the other");
+    assert!(
+        start.elapsed() < Duration::from_millis(300),
+        "the threads run one after the other"
+    );
 }
 #[test]
 fn test_sum_halves() {

@@ -50,7 +50,10 @@ pub fn sum_file(path: &Path) -> Result<i64, AppError> {
     }
     let mut total = 0;
     for (index, line) in text.lines().enumerate() {
-        total += line.parse::<i64>().map_err(|source| AppError::Parse { line: index + 1, source })?;
+        total += line.parse::<i64>().map_err(|source| AppError::Parse {
+            line: index + 1,
+            source,
+        })?;
     }
     Ok(total)
 }

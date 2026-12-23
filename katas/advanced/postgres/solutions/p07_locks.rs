@@ -19,7 +19,9 @@ pub fn conflicts(a: Lock, b: Lock) -> bool {
 /// that is already taken (held) OR with a request that came before it (waiting).
 /// This is why an ALTER TABLE that waits blocks all the SELECTs after it.
 pub fn must_wait(held: &[Lock], waiting: &[Lock], request: Lock) -> bool {
-    held.iter().chain(waiting).any(|lock| conflicts(*lock, request))
+    held.iter()
+        .chain(waiting)
+        .any(|lock| conflicts(*lock, request))
 }
 
 use std::collections::HashMap;

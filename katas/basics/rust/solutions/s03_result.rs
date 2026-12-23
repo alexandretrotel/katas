@@ -32,6 +32,8 @@ impl From<ParseIntError> for ConfigError {
 
 /// Reads the key "port". No key → Missing("port"); bad value → Invalid. Use `?` twice.
 pub fn read_port(config: &HashMap<String, String>) -> Result<u16, ConfigError> {
-    let text = config.get("port").ok_or(ConfigError::Missing("port".to_string()))?;
+    let text = config
+        .get("port")
+        .ok_or(ConfigError::Missing("port".to_string()))?;
     Ok(text.parse()?)
 }

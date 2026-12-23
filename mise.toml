@@ -25,5 +25,5 @@ description = "Check the types of all the files"
 run = "pnpm typecheck"
 
 [tasks.format]
-description = "Format all the files, except Rust"
-run = "pnpm format"
+description = "Format all the files"
+run = ["pnpm format", "cargo fmt --all"]

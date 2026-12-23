@@ -1,7 +1,7 @@
 {
   "extends": "../../../tsconfig/node.json",
   "compilerOptions": {
-    "tsBuildInfoFile": "${configDir}/node_modules/.cache/tsrs.node.tsbuildinfo"
+    "tsBuildInfoFile": "${configDir}/node_modules/.cache/tsc.node.tsbuildinfo"
   },
   "include": ["vitest.config.ts"]
 }

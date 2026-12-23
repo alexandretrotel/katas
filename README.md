@@ -51,3 +51,7 @@ In each folder, go in order: the katas get harder. Do the basics first, then the
 4. Do it again from memory a few days later. This is how you really learn it.
 
 Turn off AI autocomplete in your editor for this folder.
+
+## License
+
+[MIT](LICENSE)

@@ -1,6 +1,6 @@
 # Katas
 
-Small coding exercises to do by hand, without AI. The goal is to know the common APIs so well that you understand them as soon as you see them in a project.
+Small coding exercises to do by hand. The goal is to know the common APIs so well that you understand them as soon as you see them in a project.
 
 One file = one kata. It takes 10 minutes at most, and each function is independent.
 

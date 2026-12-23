@@ -1,0 +1,32 @@
+# mise installs the right version of each tool: https://mise.jdx.dev
+
+[tools]
+node = "26.15.0"
+pnpm = "12.30.1"
+rust = "1.100.1"
+
+[tasks.setup]
+description = "Install the packages (do this once)"
+run = "pnpm install"
+
+[tasks.kata]
+description = "Start a kata, for example: mise run kata react 01"
+usage = '''
+arg "<folder>" help="node, rust, react, internals/node, internals/react or internals/postgres"
+arg "<kata>" help="The start of the file name: 01, s01, r01..."
+'''
+raw = true
+run = '''
+#!/usr/bin/env bash
+set -e
+cd "$usage_folder"
+if [ -f Cargo.toml ]; then
+  cargo test --test "$usage_kata*"
+else
+  pnpm kata "$usage_kata"
+fi
+'''
+
+[tasks.solutions]
+description = "Check that all the solutions pass their tests"
+run = ["pnpm test:solutions", "cargo test --workspace --all-features"]

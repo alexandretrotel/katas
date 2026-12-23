@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
-// `npm run test:solutions` runs the same tests on the solutions/ folder.
+// `pnpm test:solutions` runs the same tests on the solutions/ folder.
 const folder = process.env.SOLUTIONS ? "./solutions" : "./src";
 
 export default defineConfig({

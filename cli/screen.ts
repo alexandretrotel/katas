@@ -1,18 +1,20 @@
 // These functions only build text. They print nothing.
 import { styleText } from "node:util";
-import { isTodo } from "./run.js";
+import type { Kata } from "./katas.ts";
+import type { Progress } from "./progress.ts";
+import { isTodo, type Result } from "./run.ts";
 
 const MAX_ERROR_LINES = 10;
 const BAR = 20;
 
-export function header(katas, progress) {
+export function header(katas: Kata[], progress: Progress): string {
   const done = katas.filter((kata) => progress.isDone(kata.id)).length;
   const filled = Math.floor((done / katas.length) * BAR);
   const bar = styleText("green", "█".repeat(filled)) + styleText("dim", "░".repeat(BAR - filled));
   return `${styleText("bold", "Katas (型)")}   ${done}/${katas.length} done   ${bar}`;
 }
 
-export function results(kata, result) {
+export function results(kata: Kata, result: Result): string {
   const lines = [];
   const passed = result.tests.filter((test) => test.ok).length;
   const count = result.tests.length > 0 ? `   ${passed}/${result.tests.length}` : "";
@@ -36,18 +38,18 @@ export function results(kata, result) {
   return lines.join("\n");
 }
 
-export function isPassed(result) {
+export function isPassed(result: Result): boolean {
   return !result.problem && result.tests.length > 0 && result.tests.every((test) => test.ok);
 }
 
-export function keys(names) {
+export function keys(names: Record<string, string>): string {
   return Object.entries(names)
     .map(([key, name]) => `${styleText("cyan", `[${key}]`)} ${name}`)
     .join("   ");
 }
 
 // One line per folder, and one mark per kata.
-export function list(katas, progress, current) {
+export function list(katas: Kata[], progress: Progress, current: Kata): string {
   const folders = Map.groupBy(katas, (kata) => kata.folder);
   const width = Math.max(...[...folders.keys()].map((folder) => folder.length));
   const lines = [...folders].map(([folder, group]) => {

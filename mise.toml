@@ -11,27 +11,27 @@ run = "pnpm install"
 
 [tasks.learn]
 description = "Practice with live tests, and continue where you stopped"
-usage = 'arg "[folder]" help="Only one level or folder: basics, patterns/react..."'
+usage = 'arg "[folder]" help="Only one level or folder: basics, intermediate/react..."'
 raw = true
-run = 'node cli/index.js learn $usage_folder'
+run = 'node cli/index.ts learn $usage_folder'
 
 [tasks.review]
 description = "Do old katas again, from memory"
-usage = 'arg "[folder]" help="Only one level or folder: basics, patterns/react..."'
+usage = 'arg "[folder]" help="Only one level or folder: basics, intermediate/react..."'
 raw = true
-run = 'node cli/index.js review $usage_folder'
+run = 'node cli/index.ts review $usage_folder'
 
 [tasks.kata]
 description = "Start one kata, for example: mise run kata basics/react 01"
 usage = '''
-arg "<folder>" help="basics/node, basics/rust, basics/react, patterns/node, internals/node..."
+arg "<folder>" help="basics/node, basics/rust, basics/react, intermediate/node, advanced/node..."
 arg "<kata>" help="The start of the file name: 01, s01, k01..."
 '''
 raw = true
 run = '''
 #!/usr/bin/env bash
 set -e
-cd "$usage_folder"
+cd "katas/$usage_folder"
 if [ -f Cargo.toml ]; then
   cargo test --test "$usage_kata*"
 else
@@ -42,3 +42,7 @@ fi
 [tasks.solutions]
 description = "Check that all the solutions pass their tests"
 run = ["pnpm test:solutions", "cargo test --workspace --all-features"]
+
+[tasks.types]
+description = "Check the types of all the files"
+run = "pnpm typecheck"

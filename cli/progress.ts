@@ -1,73 +1,80 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import type { Kata } from "./katas.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
 export const REVIEW_AFTER_DAYS = 3;
 
-// .progress.json: { current, katas: { [id]: { doneAt, sawSolution, reviewing } } }
+type KataProgress = { doneAt?: string; sawSolution?: boolean | undefined; reviewing?: boolean | undefined };
+
+// The content of .progress.json. The keys of `katas` are the ids.
+type Data = { current: string | null; katas: Record<string, KataProgress> };
+
 export class Progress {
-  constructor(root) {
+  path: string;
+  data: Data = { current: null, katas: {} };
+
+  constructor(root: string) {
     this.path = path.join(root, ".progress.json");
-    this.data = { current: null, katas: {} };
     if (fs.existsSync(this.path)) this.data = JSON.parse(fs.readFileSync(this.path, "utf8"));
   }
 
-  save() {
+  save(): void {
     // Write next to the file, then rename: a crash cannot leave half a file.
     const temporary = `${this.path}.tmp`;
     fs.writeFileSync(temporary, `${JSON.stringify(this.data, null, 2)}\n`);
     fs.renameSync(temporary, this.path);
   }
 
-  #update(id, changes) {
+  #update(id: string, changes: KataProgress): void {
     this.data.katas[id] = { ...this.data.katas[id], ...changes };
     this.save();
   }
 
-  setCurrent(id) {
+  setCurrent(id: string): void {
     if (this.data.current === id) return;
     this.data.current = id;
     this.save();
   }
 
-  isDone(id) {
+  isDone(id: string): boolean {
     const kata = this.data.katas[id];
     return Boolean(kata?.doneAt && !kata.reviewing);
   }
 
-  markDone(id, now = new Date()) {
+  markDone(id: string, now = new Date()): void {
     if (!this.isDone(id)) this.#update(id, { doneAt: now.toISOString(), reviewing: undefined });
   }
 
-  markSolutionSeen(id) {
+  markSolutionSeen(id: string): void {
     this.#update(id, { sawSolution: true });
   }
 
-  startReview(id) {
+  startReview(id: string): void {
     this.#update(id, { reviewing: true, sawSolution: undefined });
   }
 
   // Reviews already started, then katas done with the solution, then the oldest ones.
-  toReview(katas, now = Date.now()) {
-    const rank = ({ reviewing, sawSolution }) => (reviewing ? 0 : sawSolution ? 1 : 2);
+  toReview(katas: Kata[], now = Date.now()): Kata[] {
+    const rank = ({ reviewing, sawSolution }: KataProgress) => (reviewing ? 0 : sawSolution ? 1 : 2);
     return katas
-      .filter(({ id }) => {
-        const kata = this.data.katas[id];
-        return kata?.reviewing || (kata?.doneAt && now - Date.parse(kata.doneAt) >= REVIEW_AFTER_DAYS * DAY);
+      .flatMap((kata) => {
+        const state = this.data.katas[kata.id];
+        const doneAt = Date.parse(state?.doneAt ?? "");
+        const isDue = state?.reviewing || now - doneAt >= REVIEW_AFTER_DAYS * DAY;
+        return state && isDue ? [{ kata, rank: rank(state), doneAt }] : [];
       })
-      .sort((a, b) => {
-        const [x, y] = [this.data.katas[a.id], this.data.katas[b.id]];
-        return rank(x) - rank(y) || Date.parse(x.doneAt) - Date.parse(y.doneAt);
-      });
+      .sort((a, b) => a.rank - b.rank || a.doneAt - b.doneAt)
+      .map(({ kata }) => kata);
   }
 }
 
-const countTodos = (source) => source.match(/TODO|todo!\(\)/g)?.length ?? 0;
+const countTodos = (source: string) => source.match(/TODO|todo!\(\)/g)?.length ?? 0;
 
 // Empties a kata again. Your answer must be in git first, so it is never lost.
-export function resetKata(root, file) {
-  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+export function resetKata(root: string, file: string): void {
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   if (git("status", "--porcelain", "--", file).trim() !== "") {
     throw new Error(`Commit your answer first, so you do not lose it:\n  git add -A && git commit -m "progress: ${path.parse(file).name}"`);
   }

@@ -19,16 +19,10 @@ You only need [mise](https://mise.jdx.dev/getting-started.html). It installs the
 git clone https://github.com/alexandretrotel/katas.git
 cd katas
 mise trust
-mise run setup
-```
-
-Then start:
-
-```bash
 mise run learn
 ```
 
-It opens the first kata and runs its tests each time you save. When they pass, press `n` for the next one.
+The first time, it installs the packages. Then it opens the first kata and runs its tests each time you save. When they all pass, press `n` for the next one.
 
 ## Commands
 

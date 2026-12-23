@@ -2,7 +2,9 @@
 import util from "node:util";
 
 // Turns a function with a callback (err, value) into a function that returns a promise.
-export function toPromise<A, T>(fn: (arg: A, callback: (err: Error | null, value?: T) => void) => void): (arg: A) => Promise<T> {
+export function toPromise<A, T>(
+  fn: (arg: A, callback: (err: Error | null, value?: T) => void) => void,
+): (arg: A) => Promise<T> {
   return util.promisify(fn as (arg: A, callback: (err: Error | null, value: T) => void) => void);
 }
 

@@ -21,6 +21,12 @@ export function EscapeListener({ onEscape }: { onEscape: () => void }): ReactNod
 
 // Calls connect(roomId), which returns a function to disconnect.
 // When roomId changes: disconnect from the old room, then connect to the new one.
-export function ChatRoom({ roomId, connect }: { roomId: string; connect: (roomId: string) => () => void }): ReactNode {
+export function ChatRoom({
+  roomId,
+  connect,
+}: {
+  roomId: string;
+  connect: (roomId: string) => () => void;
+}): ReactNode {
   throw new Error("TODO");
 }

@@ -7,7 +7,10 @@ export function later<T>(ms: number, value: T): Promise<T> {
 }
 
 // Waits `ms`. Returns "done", or "canceled" if the signal aborts before.
-export async function cancelableWait(ms: number, signal: AbortSignal): Promise<"done" | "canceled"> {
+export async function cancelableWait(
+  ms: number,
+  signal: AbortSignal,
+): Promise<"done" | "canceled"> {
   try {
     await sleep(ms, undefined, { signal });
     return "done";
@@ -23,7 +26,10 @@ export function withDeadline<T>(task: (signal: AbortSignal) => Promise<T>, ms: n
 
 // Starts task(signal) and returns { result, cancel }:
 // result is the promise of task, cancel() aborts the signal.
-export function cancelable<T>(task: (signal: AbortSignal) => Promise<T>): { result: Promise<T>; cancel: () => void } {
+export function cancelable<T>(task: (signal: AbortSignal) => Promise<T>): {
+  result: Promise<T>;
+  cancel: () => void;
+} {
   const controller = new AbortController();
   return { result: task(controller.signal), cancel: () => controller.abort() };
 }

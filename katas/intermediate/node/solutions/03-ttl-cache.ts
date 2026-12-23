@@ -43,7 +43,11 @@ export class TtlCache<V> {
 // Returns the promise in the cache, or calls load() and saves its PROMISE right away:
 // two calls at the same time make only one request.
 // If load fails, remove it from the cache, so the next call can try again.
-export function getOrLoad<T>(cache: Cache<Promise<T>>, key: string, load: () => Promise<T>): Promise<T> {
+export function getOrLoad<T>(
+  cache: Cache<Promise<T>>,
+  key: string,
+  load: () => Promise<T>,
+): Promise<T> {
   const cached = cache.get(key);
   if (cached) return cached;
   const promise = load();

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
+
 import * as k from "#kata/01-jsx.tsx";
 
 test("Greeting", () => {
@@ -26,7 +27,14 @@ test("Inbox", () => {
 });
 test("UserList", () => {
   const error = vi.spyOn(console, "error");
-  render(<k.UserList users={[{ id: 1, name: "Ann" }, { id: 2, name: "Bob" }]} />);
+  render(
+    <k.UserList
+      users={[
+        { id: 1, name: "Ann" },
+        { id: 2, name: "Bob" },
+      ]}
+    />,
+  );
   expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Ann", "Bob"]);
   expect(error, "is the key missing?").not.toHaveBeenCalled();
 });

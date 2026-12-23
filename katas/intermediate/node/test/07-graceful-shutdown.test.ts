@@ -1,9 +1,10 @@
-import { test, type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import { EventEmitter, once } from "node:events";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
+import { test, type TestContext } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
+
 import * as k from "#kata/07-graceful-shutdown.ts";
 
 // A server with one request in progress, which takes `ms`.
@@ -17,7 +18,10 @@ async function busyServer(t: TestContext, ms: number) {
     server.closeAllConnections();
   });
   await once(server.listen(0, "127.0.0.1"), "listening");
-  const answer = fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}`).then((res) => res.text(), () => "cut");
+  const answer = fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}`).then(
+    (res) => res.text(),
+    () => "cut",
+  );
   await once(server, "request");
   return { server, answer };
 }
@@ -45,8 +49,13 @@ test("runSteps", async () => {
   const log: string[] = [];
   const error = new Error("queue");
   const errors = await k.runSteps([
-    async () => { await sleep(5); log.push("server"); },
-    async () => { throw error; },
+    async () => {
+      await sleep(5);
+      log.push("server");
+    },
+    async () => {
+      throw error;
+    },
     async () => log.push("database"),
   ]);
   assert.deepEqual(log, ["server", "database"]);

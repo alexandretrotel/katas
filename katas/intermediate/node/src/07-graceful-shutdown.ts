@@ -1,7 +1,7 @@
+import { type EventEmitter, once } from "node:events";
 // API: process.on("SIGTERM") · server.close · server.closeAllConnections · once · Promise.race
 // When a server must stop, it finishes the current requests first.
 import type { Server } from "node:http";
-import { type EventEmitter, once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 
 type StopSignal = "SIGTERM" | "SIGINT";

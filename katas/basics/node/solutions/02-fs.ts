@@ -36,7 +36,10 @@ export async function size(file: string): Promise<number> {
 // Names of the direct subfolders, sorted (no files).
 export async function subfolders(dir: string): Promise<string[]> {
   const entries = await fs.readdir(dir, { withFileTypes: true });
-  return entries.filter((e) => e.isDirectory()).map((e) => e.name).sort();
+  return entries
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name)
+    .sort();
 }
 
 // Deletes a folder and everything in it. No error if it does not exist.

@@ -3,7 +3,12 @@
 
 export type Component = (props: any) => Node;
 export type Props = { className?: string; children?: Node; [name: string]: unknown };
-export type Element = { $$typeof: symbol; type: string | symbol | Component; key: string | null; props: Props };
+export type Element = {
+  $$typeof: symbol;
+  type: string | symbol | Component;
+  key: string | null;
+  props: Props;
+};
 export type Node = Element | string | number | boolean | null | undefined | Node[];
 
 export const Fragment = Symbol.for("react.fragment");
@@ -17,7 +22,9 @@ export function jsx(type: Element["type"], props: Props, key: string | null = nu
 
 // True only for an element. JSON sent by an attacker cannot contain a symbol.
 export function isElement(value: unknown): value is Element {
-  return typeof value === "object" && value !== null && "$$typeof" in value && value.$$typeof === ELEMENT;
+  return (
+    typeof value === "object" && value !== null && "$$typeof" in value && value.$$typeof === ELEMENT
+  );
 }
 
 // Renders to HTML. Cases to handle, in this order:

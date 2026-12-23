@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
+
 import * as k from "#kata/03-form-validation.tsx";
 
 test("validate", () => {
@@ -11,9 +12,15 @@ test("validate", () => {
   });
 });
 test("Field", () => {
-  const { rerender } = render(<k.Field label="City" name="city" value="Lyon" onChange={() => {}} />);
+  const { rerender } = render(
+    <k.Field label="City" name="city" value="Lyon" onChange={() => {}} />,
+  );
   const input = screen.getByLabelText<HTMLInputElement>("City");
-  expect([input.name, input.value, input.getAttribute("aria-invalid")]).toEqual(["city", "Lyon", "false"]);
+  expect([input.name, input.value, input.getAttribute("aria-invalid")]).toEqual([
+    "city",
+    "Lyon",
+    "false",
+  ]);
   expect(screen.queryByRole("alert")).toBeNull();
   rerender(<k.Field label="City" name="city" value="" onChange={() => {}} error="Too short" />);
   expect(input.getAttribute("aria-invalid")).toBe("true");

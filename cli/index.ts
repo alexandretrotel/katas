@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { program } from "commander";
+
 import { FOLDERS, findKatas } from "./katas.ts";
 import { isDone } from "./progress.ts";
 import { startSession } from "./session.ts";
@@ -11,7 +12,10 @@ program
   .action((wanted = "") => {
     const katas = findKatas(wanted);
     const first = katas.find((kata) => !isDone(kata)) ?? katas[0];
-    if (!first) return program.error(`No kata starts with "${wanted}". Try: ${Object.keys(FOLDERS).join(", ")}`);
+    if (!first)
+      return program.error(
+        `No kata starts with "${wanted}". Try: ${Object.keys(FOLDERS).join(", ")}`,
+      );
     if (!process.stdin.isTTY) return program.error("Run this in a terminal.");
     startSession(katas, first);
   })

@@ -3,7 +3,13 @@
 import { type ComponentType, memo, type ReactNode, useCallback, useMemo, useState } from "react";
 
 // given
-export function SlowItem({ name, onRender }: { name: string; onRender: (name: string) => void }): ReactNode {
+export function SlowItem({
+  name,
+  onRender,
+}: {
+  name: string;
+  onRender: (name: string) => void;
+}): ReactNode {
   onRender(name);
   return <li>{name}</li>;
 }
@@ -19,11 +25,20 @@ function useRenderAgain(): () => void {
 
 // A <button> that renders this component again, and a <p> with sort(names) joined with ", ".
 // Call sort only when `names` changes, not on each click.
-export function SortedNames({ names, sort }: { names: string[]; sort: (names: string[]) => string[] }): ReactNode {
+export function SortedNames({
+  names,
+  sort,
+}: {
+  names: string[];
+  sort: (names: string[]) => string[];
+}): ReactNode {
   throw new Error("TODO");
 }
 
-type PageProps = { Child: ComponentType<{ onSelect: (id: string) => void }>; select: (id: string) => void };
+type PageProps = {
+  Child: ComponentType<{ onSelect: (id: string) => void }>;
+  select: (id: string) => void;
+};
 
 // A <button> that renders this component again, and <Child onSelect={...} />.
 // Child uses memo: onSelect must be the SAME function on each render.

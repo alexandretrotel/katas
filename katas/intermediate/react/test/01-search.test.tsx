@@ -1,5 +1,6 @@
 import { act, render, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+
 import * as k from "#kata/01-search.tsx";
 
 beforeEach(() => vi.useFakeTimers());

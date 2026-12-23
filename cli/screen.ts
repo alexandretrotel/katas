@@ -1,4 +1,5 @@
 import { styleText } from "node:util";
+
 import type { Kata } from "./katas.ts";
 import { isDone } from "./progress.ts";
 import type { TestResult } from "./reporters/print.ts";
@@ -7,14 +8,16 @@ const BAR_WIDTH = 20;
 const MAX_ERROR_LINES = 10;
 
 export const isPassed = ({ error }: TestResult) => error === undefined;
-export const isTodo = ({ error }: TestResult) => /^TODO|^not yet implemented|Error: TODO\b|but got 'TODO'$/.test(error ?? "");
+export const isTodo = ({ error }: TestResult) =>
+  /^TODO|^not yet implemented|Error: TODO\b|but got 'TODO'$/.test(error ?? "");
 
 const key = (letter: string, name: string) => `${styleText("cyan", `[${letter}]`)} ${name}`;
 
 function draw(katas: Kata[], kata: Kata, score: string, body: string[], keys: string[]): void {
   const done = katas.filter(isDone).length;
   const filled = Math.floor((done / katas.length) * BAR_WIDTH);
-  const bar = styleText("green", "█".repeat(filled)) + styleText("dim", "░".repeat(BAR_WIDTH - filled));
+  const bar =
+    styleText("green", "█".repeat(filled)) + styleText("dim", "░".repeat(BAR_WIDTH - filled));
   const header = `${styleText("bold", "Katas (型)")}   ${done}/${katas.length} done   ${bar}`;
   const title = `${styleText("bold", kata.file)}   ${score}`;
   console.clear();
@@ -34,7 +37,9 @@ export function drawTests(katas: Kata[], kata: Kata, tests: TestResult[]): void 
   const score = `${passed}/${tests.length}`;
   const list = tests.map(testLine).join("\n");
   if (passed === tests.length) {
-    const message = katas.every(isDone) ? "Done! There is no other kata to do here." : "Done! Read your code again, then press n.";
+    const message = katas.every(isDone)
+      ? "Done! There is no other kata to do here."
+      : "Done! Read your code again, then press n.";
     const keys = katas.every(isDone) ? [] : [key("n", "next")];
     return draw(katas, kata, score, [list, styleText("green", message)], keys);
   }
@@ -51,6 +56,7 @@ function testLine(test: TestResult): string {
 
 function indent(message: string): string {
   const lines = message.split("\n");
-  const shown = lines.length > MAX_ERROR_LINES ? [...lines.slice(0, MAX_ERROR_LINES), "..."] : lines;
+  const shown =
+    lines.length > MAX_ERROR_LINES ? [...lines.slice(0, MAX_ERROR_LINES), "..."] : lines;
   return shown.map((line) => `  ${line}`).join("\n");
 }

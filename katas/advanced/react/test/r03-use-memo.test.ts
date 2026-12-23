@@ -1,5 +1,6 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import * as k from "#kata/r03-use-memo.ts";
 
 test("sameDeps", () => {
@@ -11,7 +12,10 @@ test("useRef", () => {
   const react = new k.MiniReact();
   const ref = react.render((R) => R.useRef(0));
   ref.current = 5;
-  assert.equal(react.render((R) => R.useRef(0)), ref);
+  assert.equal(
+    react.render((R) => R.useRef(0)),
+    ref,
+  );
   assert.equal(ref.current, 5);
 });
 test("useMemo", () => {

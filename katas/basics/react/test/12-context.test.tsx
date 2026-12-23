@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
+
 import * as k from "#kata/12-context.tsx";
 
 test("Hello", () => {
@@ -8,7 +9,11 @@ test("Hello", () => {
   expect(container.innerHTML).toBe("<p>Hello</p>");
 });
 test("French", () => {
-  const { container } = render(<k.French><k.Hello /></k.French>);
+  const { container } = render(
+    <k.French>
+      <k.Hello />
+    </k.French>,
+  );
   expect(container.innerHTML).toBe("<p>Bonjour</p>");
 });
 test("ThemeProvider and useTheme", async () => {
@@ -16,7 +21,11 @@ test("ThemeProvider and useTheme", async () => {
     const { theme, toggle } = k.useTheme();
     return <button onClick={toggle}>{theme}</button>;
   };
-  render(<k.ThemeProvider><ThemeButton /></k.ThemeProvider>);
+  render(
+    <k.ThemeProvider>
+      <ThemeButton />
+    </k.ThemeProvider>,
+  );
   const button = screen.getByRole("button");
   expect(button.textContent).toBe("light");
   await userEvent.click(button);

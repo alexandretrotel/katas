@@ -1,5 +1,6 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import * as k from "#kata/03-ttl-cache.ts";
 
 test("set and get", () => {
@@ -27,6 +28,11 @@ test("getOrLoad: one request for two calls", async () => {
 });
 test("getOrLoad: does not keep an error", async () => {
   const cache = new Map();
-  await assert.rejects(k.getOrLoad(cache, "a", async () => { throw new Error("down"); }), /down/);
+  await assert.rejects(
+    k.getOrLoad(cache, "a", async () => {
+      throw new Error("down");
+    }),
+    /down/,
+  );
   assert.equal(await k.getOrLoad(cache, "a", async () => "ok"), "ok");
 });

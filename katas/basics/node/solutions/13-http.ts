@@ -21,7 +21,8 @@ export function sendJson(res: http.ServerResponse, status: number, data: unknown
 export function createApp(): http.Server {
   return http.createServer(async (req, res) => {
     if (req.method === "GET" && req.url === "/health") return sendJson(res, 200, { ok: true });
-    if (req.method === "POST" && req.url === "/echo") return sendJson(res, 201, await readJson(req));
+    if (req.method === "POST" && req.url === "/echo")
+      return sendJson(res, 201, await readJson(req));
     sendJson(res, 404, { error: "not found" });
   });
 }

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+
 import { type Kata, ROOT } from "./katas.ts";
 
 const FILE = path.join(ROOT, ".progress");

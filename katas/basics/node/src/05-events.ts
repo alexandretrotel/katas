@@ -7,7 +7,11 @@ export async function waitReady(emitter: EventEmitter): Promise<unknown> {
 }
 
 // Listens to `name`, and returns a function that stops listening.
-export function subscribe(emitter: EventEmitter, name: string, listener: (...args: any[]) => void): () => void {
+export function subscribe(
+  emitter: EventEmitter,
+  name: string,
+  listener: (...args: any[]) => void,
+): () => void {
   throw new Error("TODO");
 }
 

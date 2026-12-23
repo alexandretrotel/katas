@@ -1,13 +1,16 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import * as k from "#kata/05-middleware.ts";
 
 test("compose", async () => {
-  const step = (name: string): k.Middleware<{ log: string[] }> => async (ctx, next) => {
-    ctx.log.push(`+${name}`);
-    await next();
-    ctx.log.push(`-${name}`);
-  };
+  const step =
+    (name: string): k.Middleware<{ log: string[] }> =>
+    async (ctx, next) => {
+      ctx.log.push(`+${name}`);
+      await next();
+      ctx.log.push(`-${name}`);
+    };
   const ctx: { log: string[] } = { log: [] };
   await k.compose([step("a"), step("b")])(ctx);
   assert.deepEqual(ctx.log, ["+a", "+b", "-b", "-a"]);

@@ -3,6 +3,7 @@ import { once } from "node:events";
 import fs from "node:fs";
 import path from "node:path";
 import { text } from "node:stream/consumers";
+
 import type { Kata, Runner } from "./katas.ts";
 import { readTests, type TestResult, withoutStack } from "./reporters/print.ts";
 
@@ -31,7 +32,9 @@ async function runWithLimit(command: string, args: string[], cwd: string, signal
     return await run(command, args, cwd, AbortSignal.any([signal, limit]));
   } catch (error) {
     if (error !== limit.reason) throw error;
-    throw new Error("The tests did not finish in 10 seconds. Is there a loop or a promise that never ends?");
+    throw new Error(
+      "The tests did not finish in 10 seconds. Is there a loop or a promise that never ends?",
+    );
   }
 }
 
@@ -42,7 +45,12 @@ async function runNode({ name, folder }: Kata, signal: AbortSignal): Promise<Tes
 }
 
 async function runVitest({ name, folder }: Kata, signal: AbortSignal): Promise<TestResult[]> {
-  const args = ["node_modules/vitest/vitest.mjs", "run", `--reporter=${reporter("vitest.ts")}`, `test/${name}.test.tsx`];
+  const args = [
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    `--reporter=${reporter("vitest.ts")}`,
+    `test/${name}.test.tsx`,
+  ];
   const { stdout, stderr } = await runWithLimit("node", args, folder, signal);
   return orCrash(readTests(stdout), stderr);
 }
@@ -64,17 +72,24 @@ export function readCargo(output: string): TestResult[] {
     const [report = ""] = body.split(/\n---- |\nfailures:|\nnote: run with/);
     return report.replace(new RegExp(`^[\\s\\S]*thread '${name}'.* panicked at .*:\\n`), "").trim();
   };
-  return [...output.matchAll(/^test (\S+)(?: - should panic)? \.\.\. (ok|FAILED)$/gm)].map(([, name = "", status]) => ({
-    name: name.replace(/^test_/, ""),
-    error: status === "ok" ? undefined : errorOf(name),
-  }));
+  return [...output.matchAll(/^test (\S+)(?: - should panic)? \.\.\. (ok|FAILED)$/gm)].map(
+    ([, name = "", status]) => ({
+      name: name.replace(/^test_/, ""),
+      error: status === "ok" ? undefined : errorOf(name),
+    }),
+  );
 }
 
 function orCrash(tests: TestResult[], stderr: string): TestResult[] {
-  if (tests.length === 0) throw new Error(withoutStack(stderr).trim() || "The tests stopped before the end.");
+  if (tests.length === 0)
+    throw new Error(withoutStack(stderr).trim() || "The tests stopped before the end.");
   return tests;
 }
 
-const RUNNERS: Record<Runner, typeof runNode> = { node: runNode, vitest: runVitest, cargo: runCargo };
+const RUNNERS: Record<Runner, typeof runNode> = {
+  node: runNode,
+  vitest: runVitest,
+  cargo: runCargo,
+};
 
 export const runTests = (kata: Kata, signal: AbortSignal) => RUNNERS[kata.runner](kata, signal);

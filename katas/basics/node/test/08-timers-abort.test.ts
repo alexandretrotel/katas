@@ -1,6 +1,7 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
+import { test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
+
 import * as k from "#kata/08-timers-abort.ts";
 
 test("later", async () => assert.equal(await k.later(5, "ok"), "ok"));

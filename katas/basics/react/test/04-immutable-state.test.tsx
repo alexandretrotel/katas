@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
+
 import * as k from "#kata/04-immutable-state.tsx";
 
 const a = Object.freeze({ id: 1, text: "a", done: false });
@@ -18,8 +19,14 @@ test("toggleTodo", () => {
 });
 test("removeTodo", () => expect(k.removeTodo(todos, 1)).toEqual([b]));
 test("moveTo", () => {
-  const user = Object.freeze({ name: "Ann", address: Object.freeze({ city: "Lyon", country: "FR" }) });
-  expect(k.moveTo(user, "Paris")).toEqual({ name: "Ann", address: { city: "Paris", country: "FR" } });
+  const user = Object.freeze({
+    name: "Ann",
+    address: Object.freeze({ city: "Lyon", country: "FR" }),
+  });
+  expect(k.moveTo(user, "Paris")).toEqual({
+    name: "Ann",
+    address: { city: "Paris", country: "FR" },
+  });
 });
 test("Tags", async () => {
   render(<k.Tags initialTags={["js", "rust", "sql"]} />);

@@ -1,5 +1,6 @@
 import { act, render } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
+
 import * as k from "#kata/06-query-cache.tsx";
 
 test("fetchOnce: one request", async () => {
@@ -23,7 +24,11 @@ test("useQuery", async () => {
   const load = vi.fn(async (key) => `user ${key}`);
   const User = ({ id }: { id: string }) => <p>{k.useQuery(id, load) ?? "loading"}</p>;
   const App = ({ ids }: { ids: string[] }) => (
-    <k.CacheContext value={cache}>{ids.map((id, i) => <User key={i} id={id} />)}</k.CacheContext>
+    <k.CacheContext value={cache}>
+      {ids.map((id, i) => (
+        <User key={i} id={id} />
+      ))}
+    </k.CacheContext>
   );
   const { container, rerender } = render(<App ids={["1", "1"]} />);
   const texts = () => [...container.querySelectorAll("p")].map((p) => p.textContent);

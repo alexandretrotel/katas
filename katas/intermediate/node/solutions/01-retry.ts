@@ -11,7 +11,10 @@ export function backoff(attempt: number, delay: number): number {
 // Calls task() until it works, at most `max` times, and returns its result.
 // After a failure, waits backoff(attempt, delay). If the last attempt fails, throws its error.
 // If the signal aborts, stops right away, even during a wait.
-export async function retry<T>(task: () => Promise<T>, { max, delay = 100, signal }: Options): Promise<T> {
+export async function retry<T>(
+  task: () => Promise<T>,
+  { max, delay = 100, signal }: Options,
+): Promise<T> {
   for (let attempt = 1; ; attempt++) {
     signal?.throwIfAborted();
     try {

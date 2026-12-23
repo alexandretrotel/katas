@@ -1,6 +1,7 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
+import { test } from "node:test";
+
 import * as k from "#kata/05-events.ts";
 
 test("waitReady", async () => {
@@ -32,5 +33,8 @@ test("Store", () => {
   store.set("theme", "dark");
   store.set("theme", "dark");
   store.set("theme", "light");
-  assert.deepEqual(seen, [["theme", "dark"], ["theme", "light"]]);
+  assert.deepEqual(seen, [
+    ["theme", "dark"],
+    ["theme", "light"],
+  ]);
 });

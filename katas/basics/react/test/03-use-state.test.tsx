@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
+
 import * as k from "#kata/03-use-state.tsx";
 
 test("Counter", async () => {
@@ -17,7 +18,11 @@ test("PlusThree", async () => {
   expect(screen.getByRole("button").textContent).toBe("3");
 });
 test("Details", async () => {
-  render(<k.Details><p>secret</p></k.Details>);
+  render(
+    <k.Details>
+      <p>secret</p>
+    </k.Details>,
+  );
   expect(screen.queryByText("secret")).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "Show" }));
   expect(screen.queryByText("secret")).not.toBeNull();

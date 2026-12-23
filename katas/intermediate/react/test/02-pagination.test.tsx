@@ -1,9 +1,11 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
+
 import * as k from "#kata/02-pagination.tsx";
 
-const setup = (items: number[]) => renderHook(({ items }) => k.usePagination(items, 2), { initialProps: { items } });
+const setup = (items: number[]) =>
+  renderHook(({ items }) => k.usePagination(items, 2), { initialProps: { items } });
 
 test("usePagination: next and previous", () => {
   const { result } = setup([1, 2, 3, 4, 5]);

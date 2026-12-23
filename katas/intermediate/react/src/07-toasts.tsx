@@ -1,6 +1,14 @@
 // API: context · useRef for the next id · setTimeout · useCallback · role="status"
 // Any component can show a message: const toast = useToast(); toast("Saved!");
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 type ToastData = { id: number; text: string };
 const ToastContext = createContext<(text: string) => void>(() => {});
@@ -12,12 +20,26 @@ export function useToast(): (text: string) => void {
 
 // <div role="status">(text) <button>Close</button></div>
 // Calls onClose after `ms`, or when the user clicks on the button. Clears the timer in the cleanup.
-export function Toast({ text, ms, onClose }: { text: string; ms: number; onClose: () => void }): ReactNode {
+export function Toast({
+  text,
+  ms,
+  onClose,
+}: {
+  text: string;
+  ms: number;
+  onClose: () => void;
+}): ReactNode {
   throw new Error("TODO");
 }
 
 // given: gives each Toast the same onClose on every render, so its timer does not start again.
-function ToastItem({ toast, remove }: { toast: ToastData; remove: (id: number) => void }): ReactNode {
+function ToastItem({
+  toast,
+  remove,
+}: {
+  toast: ToastData;
+  remove: (id: number) => void;
+}): ReactNode {
   const onClose = useCallback(() => remove(toast.id), [remove, toast.id]);
   return <Toast text={toast.text} ms={3000} onClose={onClose} />;
 }

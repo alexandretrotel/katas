@@ -1,4 +1,5 @@
 import type { TestEvent } from "node:test/reporters";
+
 import { printTest, withoutStack } from "./print.ts";
 
 export default async function* reporter(events: AsyncIterable<TestEvent>): AsyncGenerator<string> {
@@ -7,7 +8,10 @@ export default async function* reporter(events: AsyncIterable<TestEvent>): Async
     if (type === "test:fail" && data.nesting === 0) {
       const { cause, message } = data.details.error;
       const text = cause instanceof Error ? (cause.stack ?? cause.message) : message;
-      yield printTest({ name: data.name, error: withoutStack(text).replace(/^AssertionError.*?: /, "") });
+      yield printTest({
+        name: data.name,
+        error: withoutStack(text).replace(/^AssertionError.*?: /, ""),
+      });
     }
   }
 }

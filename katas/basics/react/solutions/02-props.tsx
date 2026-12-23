@@ -3,7 +3,13 @@ import type { ComponentProps, ReactNode } from "react";
 
 // <Badge /> → <span class="badge info">New</span>
 // `color` is "info" by default, `text` is "New" by default.
-export function Badge({ color = "info", text = "New" }: { color?: string; text?: string }): ReactNode {
+export function Badge({
+  color = "info",
+  text = "New",
+}: {
+  color?: string;
+  text?: string;
+}): ReactNode {
   return <span className={`badge ${color}`}>{text}</span>;
 }
 

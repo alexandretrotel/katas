@@ -1,6 +1,7 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
+import { test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
+
 import * as k from "#kata/08-job-queue.ts";
 
 test("done, failed, then idle", async () => {
@@ -14,7 +15,11 @@ test("done, failed, then idle", async () => {
   const idle = new Promise<void>((resolve) => queue.once("idle", resolve));
   for (const job of [1, 2, 3]) queue.push(job);
   await idle;
-  assert.deepEqual(log, [[1, 10], [2, "bad job"], [3, 30]]);
+  assert.deepEqual(log, [
+    [1, 10],
+    [2, "bad job"],
+    [3, 30],
+  ]);
 });
 test("concurrency", async () => {
   let running = 0;

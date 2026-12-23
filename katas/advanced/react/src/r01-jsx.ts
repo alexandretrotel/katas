@@ -3,7 +3,12 @@
 
 export type Component = (props: any) => Node;
 export type Props = { className?: string; children?: Node; [name: string]: unknown };
-export type Element = { $$typeof: symbol; type: string | symbol | Component; key: string | null; props: Props };
+export type Element = {
+  $$typeof: symbol;
+  type: string | symbol | Component;
+  key: string | null;
+  props: Props;
+};
 export type Node = Element | string | number | boolean | null | undefined | Node[];
 
 export const Fragment = Symbol.for("react.fragment");

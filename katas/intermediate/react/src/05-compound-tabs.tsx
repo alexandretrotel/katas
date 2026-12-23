@@ -10,7 +10,13 @@ type TabsState = { selected: string; select: (value: string) => void };
 const TabsContext = createContext<TabsState | null>(null);
 
 // Keeps the selected value, and shares { selected, select } with its children.
-export function Tabs({ defaultValue, children }: { defaultValue: string; children: ReactNode }): ReactNode {
+export function Tabs({
+  defaultValue,
+  children,
+}: {
+  defaultValue: string;
+  children: ReactNode;
+}): ReactNode {
   throw new Error("TODO");
 }
 

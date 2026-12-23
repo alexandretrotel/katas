@@ -1,5 +1,6 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import * as k from "#kata/01-path.ts";
 
 test("extension", () => {

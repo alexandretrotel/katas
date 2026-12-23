@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+
 import * as k from "#kata/10-custom-hooks.tsx";
 
 beforeEach(() => localStorage.clear());
@@ -23,7 +24,9 @@ test("useLocalStorage", () => {
 });
 test("useDebounce", () => {
   vi.useFakeTimers();
-  const { result, rerender } = renderHook(({ text }) => k.useDebounce(text, 300), { initialProps: { text: "a" } });
+  const { result, rerender } = renderHook(({ text }) => k.useDebounce(text, 300), {
+    initialProps: { text: "a" },
+  });
   expect(result.current).toBe("a");
   rerender({ text: "ab" });
   act(() => vi.advanceTimersByTime(200));

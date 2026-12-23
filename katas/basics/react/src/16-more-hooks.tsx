@@ -1,5 +1,11 @@
 // API: useId · createPortal · useSyncExternalStore · useDeferredValue
-import { type ComponentType, type ReactNode, useDeferredValue, useId, useSyncExternalStore } from "react";
+import {
+  type ComponentType,
+  type ReactNode,
+  useDeferredValue,
+  useId,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
 
 // <label htmlFor={id}>(label)</label><input id={id} />
@@ -24,6 +30,12 @@ export function useStore<T>(store: Store<T>): T {
 
 // Shows <SlowList query={...} />, but with a deferred query:
 // React renders the urgent things first, and the slow list after.
-export function Results({ query, SlowList }: { query: string; SlowList: ComponentType<{ query: string }> }): ReactNode {
+export function Results({
+  query,
+  SlowList,
+}: {
+  query: string;
+  SlowList: ComponentType<{ query: string }>;
+}): ReactNode {
   throw new Error("TODO");
 }

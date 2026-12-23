@@ -1,7 +1,11 @@
 // Learn: a middleware is (ctx, next) => {...}. It can work before AND after `await next()`.
 // This is how Koa, Hono and many other frameworks work.
 
-export type Context = { status: number; headers: Record<string, string | undefined>; body?: unknown };
+export type Context = {
+  status: number;
+  headers: Record<string, string | undefined>;
+  body?: unknown;
+};
 export type Middleware<C> = (ctx: C, next: () => Promise<void>) => Promise<void>;
 
 // Joins middlewares into one function: (ctx) => promise.

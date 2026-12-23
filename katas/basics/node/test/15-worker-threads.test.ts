@@ -1,6 +1,7 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
+import { test } from "node:test";
+
 import * as k from "#kata/15-worker-threads.ts";
 
 const file = path.join(import.meta.dirname, "fixtures/sum-worker.ts");

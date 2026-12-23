@@ -25,7 +25,11 @@ export function use<T>(promise: Promise<T>): T {
 
 // Calls Component(). If it throws a promise: show(fallback), wait, try again.
 // A real error is thrown again. At the end, show(result).
-export async function renderWithSuspense<T>(Component: () => T, fallback: T, show: (output: T) => void): Promise<void> {
+export async function renderWithSuspense<T>(
+  Component: () => T,
+  fallback: T,
+  show: (output: T) => void,
+): Promise<void> {
   while (true) {
     try {
       return show(Component());

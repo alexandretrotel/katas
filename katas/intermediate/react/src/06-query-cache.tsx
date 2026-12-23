@@ -12,7 +12,11 @@ export const CacheContext = createContext<Cache>(new Map());
 // right away, so two components make only one request.
 //   when the promise resolves → entry.data = the result
 //   when it rejects           → remove the entry, so we can try again later
-export function fetchOnce(cache: Cache, key: string, load: (key: string) => Promise<unknown>): Entry {
+export function fetchOnce(
+  cache: Cache,
+  key: string,
+  load: (key: string) => Promise<unknown>,
+): Entry {
   throw new Error("TODO");
 }
 

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+
 import type { Kata } from "./katas.ts";
 import { isDone, markDone } from "./progress.ts";
 import { drawCrash, drawRunning, drawTests, isPassed } from "./screen.ts";
@@ -51,10 +52,13 @@ export function startSession(katas: Kata[], first: Kata): void {
     process.exit();
   }
 
-  process.stdin.setRawMode(true).setEncoding("utf8").on("data", (key: string) => {
-    if (key === "n") openNext();
-    if (key === "q" || key === "\u0003") quit();
-  });
+  process.stdin
+    .setRawMode(true)
+    .setEncoding("utf8")
+    .on("data", (key: string) => {
+      if (key === "n") openNext();
+      if (key === "q" || key === "\u0003") quit();
+    });
   for (const signal of ["SIGHUP", "SIGTERM"]) process.on(signal, quit);
   open(kata);
 }

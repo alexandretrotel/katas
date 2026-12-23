@@ -9,7 +9,13 @@ export function Search({ names }: { names: string[] }): ReactNode {
 
 // A controlled component: it has no state. It shows `value` in an <input>
 // and calls onChange with the new TEXT (not the event).
-export function Field({ value, onChange }: { value: string; onChange: (text: string) => void }): ReactNode {
+export function Field({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (text: string) => void;
+}): ReactNode {
   throw new Error("TODO");
 }
 

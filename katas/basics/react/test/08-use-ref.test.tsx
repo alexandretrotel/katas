@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, expect, test, vi } from "vitest";
+
 import * as k from "#kata/08-use-ref.tsx";
 
 afterEach(() => vi.useRealTimers());

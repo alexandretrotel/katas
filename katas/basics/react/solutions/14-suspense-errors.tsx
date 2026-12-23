@@ -20,7 +20,10 @@ export function UserCard({ userPromise }: { userPromise: Promise<User> }): React
 
 // Shows `children`, or `fallback` if one of them throws during render.
 // This is the only case where React still needs a class.
-export class ErrorBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+export class ErrorBoundary extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { failed: boolean }
+> {
   override state = { failed: false };
 
   // Returns the new state after an error.

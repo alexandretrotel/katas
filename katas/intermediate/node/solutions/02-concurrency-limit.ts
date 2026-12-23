@@ -3,7 +3,11 @@
 // Calls fn(item) for each item, but never more than `limit` at the same time.
 // Returns the results in the order of the items.
 // Idea: start `limit` workers. Each one takes the next item from the SAME iterator until it is empty.
-export async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+export async function mapLimit<T, R>(
+  items: T[],
+  limit: number,
+  fn: (item: T) => Promise<R>,
+): Promise<R[]> {
   const results: R[] = [];
   const entries = items.entries();
   const worker = async () => {
@@ -22,7 +26,9 @@ export function chunk<T>(items: T[], size: number): T[][] {
 
 // Runs all the promises to the end, even if some of them fail.
 // → { values: [...], errors: [...] }
-export async function settle<T>(promises: Promise<T>[]): Promise<{ values: T[]; errors: unknown[] }> {
+export async function settle<T>(
+  promises: Promise<T>[],
+): Promise<{ values: T[]; errors: unknown[] }> {
   const results = await Promise.allSettled(promises);
   return {
     values: results.filter((r) => r.status === "fulfilled").map((r) => r.value),

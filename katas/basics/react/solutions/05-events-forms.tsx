@@ -33,7 +33,11 @@ export function Terms(): ReactNode {
   const [accepted, setAccepted] = useState(false);
   return (
     <>
-      <input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />
+      <input
+        type="checkbox"
+        checked={accepted}
+        onChange={(event) => setAccepted(event.target.checked)}
+      />
       <button disabled={!accepted}>Continue</button>
     </>
   );

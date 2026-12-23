@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
+
 import * as k from "#kata/02-props.tsx";
 
 test("Badge", () => {
@@ -10,12 +11,20 @@ test("Badge", () => {
   expect(container.innerHTML).toBe('<span class="badge error">Old</span>');
 });
 test("Card", () => {
-  const { container } = render(<k.Card title="Hi"><p>Text</p></k.Card>);
+  const { container } = render(
+    <k.Card title="Hi">
+      <p>Text</p>
+    </k.Card>,
+  );
   expect(container.innerHTML).toBe("<section><h2>Hi</h2><p>Text</p></section>");
 });
 test("Button", async () => {
   const onClick = vi.fn();
-  const { rerender } = render(<k.Button onClick={onClick} type="submit">Save</k.Button>);
+  const { rerender } = render(
+    <k.Button onClick={onClick} type="submit">
+      Save
+    </k.Button>,
+  );
   const button = screen.getByRole<HTMLButtonElement>("button", { name: "Save" });
   expect([button.className, button.type]).toEqual(["button", "submit"]);
   await userEvent.click(button);
@@ -25,5 +34,7 @@ test("Button", async () => {
 });
 test("Layout", () => {
   const { container } = render(<k.Layout menu={<a href="/">Home</a>}>content</k.Layout>);
-  expect(container.innerHTML).toBe('<div><nav><a href="/">Home</a></nav><main>content</main></div>');
+  expect(container.innerHTML).toBe(
+    '<div><nav><a href="/">Home</a></nav><main>content</main></div>',
+  );
 });

@@ -1,6 +1,7 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Writable } from "node:stream";
+import { test } from "node:test";
+
 import * as k from "#kata/i02-backpressure.ts";
 
 const slow = (highWaterMark: number, seen: string[] = []) =>

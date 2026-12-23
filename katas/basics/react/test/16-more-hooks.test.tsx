@@ -1,13 +1,23 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
+
 import * as k from "#kata/16-more-hooks.tsx";
 
 test("Field", () => {
-  render(<><k.Field label="Name" /><k.Field label="City" /></>);
+  render(
+    <>
+      <k.Field label="Name" />
+      <k.Field label="City" />
+    </>,
+  );
   expect(screen.getByLabelText("Name")).not.toBe(screen.getByLabelText("City"));
 });
 test("Modal", () => {
-  const { container } = render(<main><k.Modal>Hi</k.Modal></main>);
+  const { container } = render(
+    <main>
+      <k.Modal>Hi</k.Modal>
+    </main>,
+  );
   expect(screen.getByRole("dialog").textContent).toBe("Hi");
   expect(screen.getByRole("dialog").parentElement).toBe(document.body);
   expect(container.innerHTML).toBe("<main></main>");

@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { memo } from "react";
 import { expect, test, vi } from "vitest";
+
 import * as k from "#kata/13-memo.tsx";
 
 test("FastItem", () => {
@@ -27,7 +28,11 @@ test("Page", async () => {
   const select = vi.fn();
   const Child = memo(({ onSelect }: { onSelect: (id: string) => void }) => {
     renders();
-    return <a href="#1" onClick={() => onSelect("1")}>one</a>;
+    return (
+      <a href="#1" onClick={() => onSelect("1")}>
+        one
+      </a>
+    );
   });
   render(<k.Page Child={Child} select={select} />);
   await userEvent.click(screen.getByRole("button"));

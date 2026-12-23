@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+
 import * as k from "#kata/07-toasts.tsx";
 
 beforeEach(() => vi.useFakeTimers());

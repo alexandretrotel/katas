@@ -1,5 +1,6 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import * as k from "#kata/r02-use-state.ts";
 
 const Counter = (React: k.MiniReact) => {
@@ -9,7 +10,10 @@ const Counter = (React: k.MiniReact) => {
 };
 test("basicStateReducer", () => {
   assert.equal(k.basicStateReducer(1, 5), 5);
-  assert.equal(k.basicStateReducer(1, (n) => n + 1), 2);
+  assert.equal(
+    k.basicStateReducer(1, (n) => n + 1),
+    2,
+  );
 });
 test("each hook has its own slot", () => {
   const react = new k.MiniReact();

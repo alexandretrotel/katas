@@ -1,12 +1,17 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
+
 import * as k from "#kata/05-events-forms.tsx";
 
 test("LoginForm", async () => {
   const onLogin = vi.fn();
   let prevented;
-  render(<div onSubmit={(event) => (prevented = event.defaultPrevented)}><k.LoginForm onLogin={onLogin} /></div>);
+  render(
+    <div onSubmit={(event) => (prevented = event.defaultPrevented)}>
+      <k.LoginForm onLogin={onLogin} />
+    </div>,
+  );
   await userEvent.type(screen.getByRole<HTMLInputElement>("textbox"), "ann@mail.com");
   await userEvent.click(screen.getByRole<HTMLButtonElement>("button"));
   expect(onLogin).toHaveBeenCalledWith("ann@mail.com");

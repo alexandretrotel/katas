@@ -1,9 +1,10 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { Readable } from "node:stream";
+import { test } from "node:test";
+
 import * as k from "#kata/13-http.ts";
 
 test("readJson", async () =>
@@ -16,13 +17,18 @@ test("sendJson", () => {
   const res = {
     statusCode: 200,
     headers: {} as Record<string, string>,
-    setHeader(name: string, value: string) { this.headers[name.toLowerCase()] = value; return this; },
+    setHeader(name: string, value: string) {
+      this.headers[name.toLowerCase()] = value;
+      return this;
+    },
     writeHead(status: number, headers: Record<string, string> = {}) {
       this.statusCode = status;
       for (const [name, value] of Object.entries(headers)) this.setHeader(name, value);
       return this;
     },
-    end(body: string) { calls.body = body; },
+    end(body: string) {
+      calls.body = body;
+    },
   };
   k.sendJson(res as unknown as ServerResponse, 201, { a: 1 });
   assert.equal(res.statusCode, 201);

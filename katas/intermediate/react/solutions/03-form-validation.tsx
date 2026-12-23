@@ -53,8 +53,20 @@ export function SignupForm({ onSignup }: { onSignup: (values: Values) => void })
   }
   return (
     <form onSubmit={handleSubmit}>
-      <Field label="Email" name="email" value={values.email} onChange={handleChange} error={shown.email} />
-      <Field label="Password" name="password" value={values.password} onChange={handleChange} error={shown.password} />
+      <Field
+        label="Email"
+        name="email"
+        value={values.email}
+        onChange={handleChange}
+        error={shown.email}
+      />
+      <Field
+        label="Password"
+        name="password"
+        value={values.password}
+        onChange={handleChange}
+        error={shown.password}
+      />
       <button>Sign up</button>
     </form>
   );

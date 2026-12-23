@@ -3,7 +3,10 @@
 
 // Compares the keys of two renders: { kept, added, removed }.
 // kept and added follow the order of newKeys, removed follows oldKeys.
-export function diffKeys(oldKeys: string[], newKeys: string[]): { kept: string[]; added: string[]; removed: string[] } {
+export function diffKeys(
+  oldKeys: string[],
+  newKeys: string[],
+): { kept: string[]; added: string[]; removed: string[] } {
   throw new Error("TODO");
 }
 

@@ -15,7 +15,13 @@ export function EditableName(): ReactNode {
 
 // Your own input component. Since React 19, `ref` is a normal prop: pass it to the <input>.
 // → <label>(label)<input /></label>
-export function LabeledInput({ label, ref }: { label: string; ref?: Ref<HTMLInputElement> }): ReactNode {
+export function LabeledInput({
+  label,
+  ref,
+}: {
+  label: string;
+  ref?: Ref<HTMLInputElement>;
+}): ReactNode {
   return (
     <label>
       {label}

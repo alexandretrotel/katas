@@ -8,7 +8,9 @@ export function SubmitButton(): ReactNode {
   return <button disabled={pending}>{pending ? "Saving..." : "Save"}</button>;
 }
 
-type NewsletterProps = { subscribe: (previousState: string, formData: FormData) => Promise<string> };
+type NewsletterProps = {
+  subscribe: (previousState: string, formData: FormData) => Promise<string>;
+};
 
 // `subscribe(previousState, formData)` is async and returns a message (a string).
 // A <form> with <input name="email">, a <button>, and a <p> with the last message
@@ -26,7 +28,13 @@ export function Newsletter({ subscribe }: NewsletterProps): ReactNode {
 
 // A <button> with the number of likes. `sendLike()` is async and returns the new number.
 // useTransition: disable the button while it is pending, then save the new number.
-export function LikeButton({ initialLikes, sendLike }: { initialLikes: number; sendLike: () => Promise<number> }): ReactNode {
+export function LikeButton({
+  initialLikes,
+  sendLike,
+}: {
+  initialLikes: number;
+  sendLike: () => Promise<number>;
+}): ReactNode {
   const [likes, setLikes] = useState(initialLikes);
   const [isPending, startTransition] = useTransition();
   function handleClick() {
@@ -45,7 +53,13 @@ export function LikeButton({ initialLikes, sendLike }: { initialLikes: number; s
 // `likes` comes from the parent, and `sendLike()` is async.
 // A <form> with a <button> that shows likes + 1 right away, BEFORE the server answers.
 // If sendLike fails, React goes back to `likes` by itself.
-export function OptimisticLike({ likes, sendLike }: { likes: number; sendLike: () => Promise<unknown> }): ReactNode {
+export function OptimisticLike({
+  likes,
+  sendLike,
+}: {
+  likes: number;
+  sendLike: () => Promise<unknown>;
+}): ReactNode {
   const [shown, addLike] = useOptimistic<number, void>(likes, (current) => current + 1);
   async function like() {
     addLike();

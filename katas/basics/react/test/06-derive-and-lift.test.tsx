@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
+
 import * as k from "#kata/06-derive-and-lift.tsx";
 
 test("Search", async () => {

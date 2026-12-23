@@ -39,7 +39,11 @@ type HistoryState<T> = {
 
 // Returns { value, set(value), undo(), redo(), canUndo, canRedo }.
 export function useHistory<T>(initial: T): HistoryState<T> {
-  const [history, dispatch] = useReducer(historyReducer<T>, { past: [], present: initial, future: [] });
+  const [history, dispatch] = useReducer(historyReducer<T>, {
+    past: [],
+    present: initial,
+    future: [],
+  });
   return {
     value: history.present,
     set: (value) => dispatch({ type: "set", value }),

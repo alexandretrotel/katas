@@ -1,7 +1,8 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import net from "node:net";
+import { test } from "node:test";
+
 import * as k from "#kata/17-net.ts";
 
 test("createEchoServer", async (t) => {
@@ -17,7 +18,8 @@ test("createEchoServer", async (t) => {
 test("send", async (t) => {
   const server = net.createServer({ allowHalfOpen: true }, async (socket) => {
     let text = "";
-    for await (const chunk of socket.setEncoding("utf8").iterator({ destroyOnReturn: false })) text += chunk;
+    for await (const chunk of socket.setEncoding("utf8").iterator({ destroyOnReturn: false }))
+      text += chunk;
     socket.end(`got ${text}`);
   });
   t.after(() => server.close());

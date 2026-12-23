@@ -1,72 +1,121 @@
 #!/usr/bin/env node
-// node cli/index.ts learn [folder]    the next kata, with live tests
-// node cli/index.ts review [folder]   do old katas again, from memory
+// node cli/index.ts [kata]   opens the next kata, and runs its tests each time you save
+import { type ChildProcess, spawn } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
-import { findKatas, type Kata } from "./katas.ts";
-import { Progress, resetKata, REVIEW_AFTER_DAYS } from "./progress.ts";
-import { runKata } from "./run.ts";
-import * as screen from "./screen.ts";
-import { Session, type SessionOptions } from "./session.ts";
+import { styleText } from "node:util";
 
-const root = path.join(import.meta.dirname, "..");
+type Kata = { id: string; folder: string; file: string; command: string[] };
 
-// The katas after this one, then the ones before it.
-function others(katas: Kata[], kata: Kata): Kata[] {
+const node = (name: string) => ["node", "--test", `test/${name}.test.ts`];
+const vitest = (name: string) => ["pnpm", "exec", "vitest", "run", `test/${name}.test.tsx`];
+const cargo = (name: string) => ["cargo", "test", "--quiet", "--test", name];
+
+// The learning path, in order, with the command that runs the tests.
+const FOLDERS = {
+  "basics/node": node,
+  "basics/rust": cargo,
+  "basics/react": vitest,
+  "intermediate/node": node,
+  "intermediate/rust": cargo,
+  "intermediate/react": vitest,
+  "advanced/node": node,
+  "advanced/react": node,
+  "advanced/postgres": cargo,
+};
+
+// In basics/rust, the order is std (s), concurrency (c), then Tokio (t).
+const rustOrder = (file: string) => "sct".indexOf(file.charAt(0));
+
+process.chdir(path.join(import.meta.dirname, ".."));
+
+const wanted = process.argv[2] ?? "";
+const katas = Object.entries(FOLDERS)
+  .flatMap(([folder, command]): Kata[] =>
+    fs
+      .readdirSync(`katas/${folder}/src`)
+      .filter((file) => file !== "lib.rs" && /\.(ts|tsx|rs)$/.test(file))
+      .sort()
+      .sort((a, b) => rustOrder(a) - rustOrder(b))
+      .map((file) => {
+        const { name } = path.parse(file);
+        return { id: `${folder}/${name}`, folder: `katas/${folder}`, file: `katas/${folder}/src/${file}`, command: command(name) };
+      }),
+  )
+  .filter(({ id }) => id.startsWith(wanted));
+
+// One id per line: the katas you finished.
+const PROGRESS = ".progress";
+const done = new Set(fs.existsSync(PROGRESS) ? fs.readFileSync(PROGRESS, "utf8").split("\n") : []);
+const isTodo = ({ id }: Kata) => !done.has(id);
+
+let kata: Kata;
+let tests: ChildProcess | undefined;
+let watcher: fs.FSWatcher | undefined;
+let timer: NodeJS.Timeout | undefined;
+
+// The tests run in their own group, so this also stops the programs they started.
+function stopTests(): void {
+  if (tests?.pid && tests.exitCode === null && tests.signalCode === null) process.kill(-tests.pid, "SIGKILL");
+  tests = undefined;
+}
+
+function runTests(): void {
+  stopTests();
+  const count = `${katas.length - katas.filter(isTodo).length}/${katas.length} done`;
+  console.log(`\x1b[2J\x1b[3J\x1b[H${styleText("bold", "Katas (型)")}   ${count}\n\n${styleText("bold", kata.file)}\n`);
+
+  const [program = "", ...args] = kata.command;
+  const child = spawn(program, args, { cwd: kata.folder, detached: true, stdio: ["ignore", "inherit", "inherit"] });
+  tests = child;
+  child.on("error", () => console.log(`Cannot find ${program}. Run: mise run setup`));
+  child.on("exit", (code) => {
+    if (tests !== child) return; // a newer run has started
+    if (code === 0) {
+      if (isTodo(kata)) fs.appendFileSync(PROGRESS, `${kata.id}\n`);
+      done.add(kata.id);
+      console.log(styleText("green", "\nDone! Read your code again, then press n."));
+    }
+    console.log(`\n${styleText("cyan", "[n]")} next   ${styleText("cyan", "[q]")} quit`);
+  });
+}
+
+function open(next: Kata): void {
+  kata = next;
+  watcher?.close();
+  // Watch the folder and not the file: many editors replace the file when they save.
+  watcher = fs.watch(path.dirname(kata.file), () => {
+    clearTimeout(timer);
+    timer = setTimeout(runTests, 100);
+  });
+  clearTimeout(timer);
+  runTests();
+}
+
+function quit(): void {
+  stopTests();
+  process.exit();
+}
+
+function press(key: string): void {
+  if (key === "q" || key === "\u0003") quit();
+  if (key !== "n") return;
   const index = katas.indexOf(kata);
-  return [...katas.slice(index + 1), ...katas.slice(0, index)];
+  const next = [...katas.slice(index + 1), ...katas.slice(0, index)].find(isTodo);
+  if (next) open(next);
+  else console.log("\nThere is no other kata to do here.");
 }
 
-async function open(first: Kata, options: SessionOptions): Promise<void> {
-  const { katas, progress } = options;
-  options.enter(first);
-  if (process.stdin.isTTY && process.stdout.isTTY) {
-    return new Session(first, options).start();
-  }
-  // No keyboard (CI, or a pipe): run the tests once.
-  const result = await runKata(first);
-  if (screen.isPassed(result)) progress.markDone(first.id);
-  else process.exitCode = 1;
-  console.log(`${screen.header(katas, progress)}\n\n${screen.results(first, result)}`);
-}
-
-async function learn(katas: Kata[], progress: Progress): Promise<void> {
-  const todo = (kata: Kata) => !progress.isDone(kata.id);
-  const next = (kata: Kata) => others(katas, kata).find(todo);
-  const previous = (kata: Kata) => katas[katas.indexOf(kata) - 1];
-  const enter = (kata: Kata) => progress.setCurrent(kata.id);
-  // Continue where you stopped.
-  const current = katas.find((kata) => kata.id === progress.data.current);
-  const first = current && !todo(current) ? next(current) : (current ?? katas.find(todo));
-  await open(first ?? katas[0]!, { root, katas, progress, next, previous, enter });
-}
-
-async function review(katas: Kata[], progress: Progress): Promise<void> {
-  // The order is fixed at the start, so `n` goes through all of them.
-  const queue = progress.toReview(katas);
-  const [first] = queue;
-  if (!first) {
-    console.log(`Nothing to review. A kata comes back ${REVIEW_AFTER_DAYS} days after you finish it.`);
-    return;
-  }
-  const toReview = (kata: Kata) => progress.toReview([kata]).length > 0;
-  const next = (kata: Kata) => others(queue, kata).find(toReview);
-  const previous = (kata: Kata) => queue.slice(0, queue.indexOf(kata)).findLast(toReview);
-  const enter = (kata: Kata) => {
-    if (progress.data.katas[kata.id]?.reviewing) return;
-    resetKata(root, kata.file);
-    progress.startReview(kata.id);
-  };
-  await open(first, { root, katas, progress, next, previous, enter });
-}
-
-const COMMANDS = { learn, review };
-
-try {
-  const [command = "learn", folder] = process.argv.slice(2);
-  if (command !== "learn" && command !== "review") throw new Error("Usage: node cli/index.ts <learn|review> [folder]");
-  const katas = findKatas(root, folder);
-  await COMMANDS[command](katas, new Progress(root));
-} catch (error) {
-  console.error((error as Error).message);
+const first = katas.find(isTodo) ?? katas[0];
+if (!first) {
+  console.error(`No kata starts with "${wanted}". Try: ${Object.keys(FOLDERS).join(", ")}`);
   process.exitCode = 1;
+} else if (!process.stdin.isTTY) {
+  console.error("Run this in a terminal.");
+  process.exitCode = 1;
+} else {
+  process.stdin.setRawMode(true).setEncoding("utf8").on("data", press);
+  // When the terminal closes, the tests must stop too.
+  for (const signal of ["SIGHUP", "SIGTERM"]) process.on(signal, quit);
+  open(first);
 }

@@ -23,3 +23,7 @@ run = ["pnpm test:solutions", "cargo test --workspace --all-features"]
 [tasks.typecheck]
 description = "Check the types of all the files"
 run = "pnpm typecheck"
+
+[tasks.format]
+description = "Format all the files, except Rust"
+run = "pnpm format"

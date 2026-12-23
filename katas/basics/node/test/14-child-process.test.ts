@@ -5,7 +5,7 @@ import * as k from "#kata/14-child-process.ts";
 
 const node = process.execPath;
 test("run", async () => {
-  assert.equal(await k.run(node, ["-p", "1 + 1"]), "2");
+  assert.equal(await k.run(node, ["-p", "'a' + 'b'"]), "ab");
   await assert.rejects(k.run(node, ["-e", "process.exit(1)"]));
 });
 test("exitCode", async () => {

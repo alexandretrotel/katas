@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig/react.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "tsBuildInfoFile": "${configDir}/node_modules/.cache/tsc.app.tsbuildinfo"
+  },
+  "include": ["src", "katas.d.ts"]
+}

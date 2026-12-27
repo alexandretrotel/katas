@@ -31,6 +31,7 @@ The first time, it installs the packages. Then it opens the first kata and runs 
 | `mise run learn`                | Open the first kata you have not finished |
 | `mise run learn basics/react`   | Only one level or folder                  |
 | `mise run learn basics/node/01` | Only one kata                             |
+| `mise run web`                  | Try the web version (needs Docker)        |
 | `mise run typecheck`            | Check the TypeScript types                |
 | `mise run format`               | Format all the files                      |
 

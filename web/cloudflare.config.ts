@@ -5,6 +5,10 @@ export default defineConfig({
     name: "katas",
     compatibilityDate: "2026-12-17",
     entrypoint: "worker/index.ts",
+    assets: {
+      notFoundHandling: "single-page-application",
+      runWorkerFirst: ["/api/*"],
+    },
     env: {
       RUNNER_URL: bindings.text("http://127.0.0.1:4010"),
       DB: bindings.d1({

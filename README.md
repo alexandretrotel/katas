@@ -34,7 +34,7 @@ The first time, it installs the packages. Then it opens the first kata and runs 
 | `mise run typecheck`            | Check the TypeScript types                |
 | `mise run format`               | Format all the files                      |
 
-The katas you finished are in `.progress`. Git ignores this file and the `answers/` folder, so your progress stays on your computer.
+The katas you finished are in `.progress`. Git ignores this file, so your progress stays on your computer.
 
 ## Katas
 
@@ -59,7 +59,7 @@ In each folder, go in order: the katas get harder. Do the basics first, then int
 3. Stuck? Press `d` for the docs, then `h` for a hint. If it is not enough, look at the same file in `solutions/`.
 4. Do it again from memory a few days later. This is how you really learn it.
 
-To empty a kata, keep a copy of your answer in `answers/` if you want it, then take the first version back:
+To empty a kata, take the first version back. This deletes your answer:
 
 ```bash
 git restore --source origin/main katas/01-basics/node/src/01-path.ts

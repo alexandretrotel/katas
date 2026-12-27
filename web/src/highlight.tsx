@@ -21,3 +21,9 @@ export function Code({ code, file }: { code: string; file: string }) {
     </pre>
   );
 }
+
+export function InlineCode({ text }: { text: string }) {
+  return (
+    <span>{text.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part))}</span>
+  );
+}

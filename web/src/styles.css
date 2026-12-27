@@ -203,6 +203,10 @@ main {
   }
 }
 
+.hint {
+  color: var(--muted);
+}
+
 .message {
   padding: 24px;
 }
@@ -445,6 +449,17 @@ main {
   }
 }
 
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
   [data-slot="accordion-trigger"]:hover,
   [data-slot="accordion-panel"] a:not([aria-current]):hover,
@@ -456,7 +471,9 @@ main {
     background: var(--selected);
   }
 
-  .button.ghost:hover {
+  .button.ghost:hover,
+  .button.small:hover,
+  .link:hover {
     color: var(--text);
   }
 
@@ -541,6 +558,34 @@ h1 {
   height: 100%;
 }
 
+.docs {
+  article + article {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  h3 {
+    font: 550 13px/1.5 var(--mono);
+  }
+
+  p {
+    max-width: 65ch;
+    margin-top: 4px;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  p code {
+    color: var(--text);
+    font-size: 12px;
+  }
+
+  pre {
+    margin-top: 10px;
+  }
+}
+
 .scroll pre {
   color: var(--code-text);
   padding: 10px 12px;
@@ -620,6 +665,24 @@ h1 {
   > .error {
     margin: 0 8px 12px;
   }
+}
+
+.hint-text {
+  display: flex;
+  gap: 8px;
+  max-width: 65ch;
+  text-wrap: pretty;
+
+  svg {
+    margin-top: 3px;
+    color: var(--orange);
+  }
+}
+
+.small {
+  height: 28px;
+  padding: 0 10px;
+  color: var(--muted);
 }
 
 [aria-busy="true"] .tests {

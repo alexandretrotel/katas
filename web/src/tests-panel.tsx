@@ -6,12 +6,12 @@ import {
   AccordionTrigger,
 } from "@ui-sdk/react/accordion";
 import { Button } from "@ui-sdk/react/button";
-import { ArrowRight, Check, ChevronRight, Circle, X } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Circle, Lightbulb, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { isPassed, isTodo, type TestResult } from "../../cli/reporters/print.ts";
 import type { RunResult } from "../shared.ts";
-import { Code } from "./highlight.tsx";
+import { Code, InlineCode } from "./highlight.tsx";
 import type { TestSource } from "./test-source.ts";
 
 const SHARED = "shared code";
@@ -25,16 +25,34 @@ function StateIcon({ result }: { result: TestResult | undefined }) {
   );
 }
 
+function Hint({ text }: { text: string }) {
+  const [isShown, setIsShown] = useState(false);
+  if (isShown)
+    return (
+      <p className="hint-text">
+        <Lightbulb aria-hidden="true" />
+        <InlineCode text={text} />
+      </p>
+    );
+  return (
+    <Button className="button small" onClick={() => setIsShown(true)}>
+      <Lightbulb aria-hidden="true" />
+      Show a hint
+    </Button>
+  );
+}
+
 type Props = {
   file: string;
   tests: TestSource[];
   shared: string;
+  hints: string[];
   result: RunResult | undefined;
   running: boolean;
   onNext: (() => void) | undefined;
 };
 
-export function TestsPanel({ file, tests, shared, result, running, onNext }: Props) {
+export function TestsPanel({ file, tests, shared, hints, result, running, onNext }: Props) {
   const [open, setOpen] = useState<string[]>([]);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -79,7 +97,7 @@ export function TestsPanel({ file, tests, shared, result, running, onNext }: Pro
       <div ref={list} className="scroll tests" tabIndex={0}>
         {result?.error && <pre className="error">{result.error}</pre>}
         <Accordion multiple value={open} onValueChange={setOpen}>
-          {rows.map(({ name, code }) => {
+          {rows.map(({ name, code }, i) => {
             const test = results.find((other) => other.name === name);
             const error = test && !isPassed(test) && !isTodo(test) ? test.error : undefined;
             return (
@@ -94,6 +112,7 @@ export function TestsPanel({ file, tests, shared, result, running, onNext }: Pro
                 <AccordionPanel>
                   {error && <pre className="error">{error}</pre>}
                   {code && <Code code={code} file={file} />}
+                  {hints[i] && <Hint text={hints[i]} />}
                 </AccordionPanel>
               </AccordionItem>
             );

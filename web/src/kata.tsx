@@ -5,12 +5,22 @@ import { DrawerTrigger } from "@ui-sdk/react/drawer";
 import { Resizable, ResizableHandle, ResizablePanel } from "@ui-sdk/react/resizable";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { Toggle } from "@ui-sdk/react/toggle";
-import { BookOpenCheck, CodeXml, ListChecks, LoaderCircle, Menu, Play } from "lucide-react";
+import {
+  BookOpen,
+  BookOpenCheck,
+  CodeXml,
+  ListChecks,
+  LoaderCircle,
+  Menu,
+  Play,
+} from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { isPassed } from "../../cli/reporters/print.ts";
 import type { RunResult } from "../shared.ts";
 import { runAnswer } from "./api.ts";
+import { DocsPanel } from "./docs-panel.tsx";
+import type { KataDocs } from "./docs.ts";
 import { Editor } from "./editor.tsx";
 import { formatEditor } from "./format.ts";
 import { describe, type Kata } from "./names.ts";
@@ -28,11 +38,13 @@ type Props = {
   kata: Kata;
   original: string;
   answer: string | null;
+  docs: KataDocs | undefined;
   tests: { tests: TestSource[]; shared: string };
+  hints: string[];
   done: string[];
 };
 
-export function KataPage({ kata, original, answer, tests, done }: Props) {
+export function KataPage({ kata, original, answer, docs, tests, hints, done }: Props) {
   const navigate = useNavigate();
   const router = useRouter();
   const isNarrow = useNarrow();
@@ -148,10 +160,13 @@ export function KataPage({ kata, original, answer, tests, done }: Props) {
     </>
   );
 
+  const docsPanel = <DocsPanel docs={docs} file={kata.file} />;
+
   const testsPanel = (
     <TestsPanel
       file={kata.file}
       {...tests}
+      hints={hints}
       result={result}
       running={running}
       onNext={next && (() => navigate({ to: "/$", params: { _splat: next.id } }))}
@@ -172,6 +187,7 @@ export function KataPage({ kata, original, answer, tests, done }: Props) {
             {codePanel}
           </section>
         </TabsPanel>
+        <TabsPanel value="docs">{docsPanel}</TabsPanel>
         <TabsPanel value="tests" keepMounted>
           {testsPanel}
         </TabsPanel>
@@ -179,6 +195,10 @@ export function KataPage({ kata, original, answer, tests, done }: Props) {
           <TabsTab value="code">
             <CodeXml aria-hidden="true" />
             Code
+          </TabsTab>
+          <TabsTab value="docs">
+            <BookOpen aria-hidden="true" />
+            Docs
           </TabsTab>
           <TabsTab value="tests">
             <ListChecks aria-hidden="true" />
@@ -199,7 +219,15 @@ export function KataPage({ kata, original, answer, tests, done }: Props) {
         </ResizablePanel>
         <ResizableHandle aria-label="Resize the editor" />
         <ResizablePanel id="side" minSize={25}>
-          {testsPanel}
+          <Resizable orientation="vertical" autoSaveId="katas-side">
+            <ResizablePanel id="docs" defaultSize={58} minSize={15}>
+              {docsPanel}
+            </ResizablePanel>
+            <ResizableHandle aria-label="Resize the docs" />
+            <ResizablePanel id="tests" minSize={20}>
+              {testsPanel}
+            </ResizablePanel>
+          </Resizable>
         </ResizablePanel>
       </Resizable>
     </main>

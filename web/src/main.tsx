@@ -15,6 +15,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { getAnswer, getProgress } from "./api.ts";
+import { loadDocs, loadHints } from "./docs.ts";
 import { KataPage } from "./kata.tsx";
 import { Layout } from "./layout.tsx";
 import { loadOriginal, loadTests } from "./sources.ts";
@@ -52,13 +53,15 @@ const kataRoute = createRoute({
   loader: async ({ params }) => {
     const kata = KATAS.find(({ id }) => id === params._splat);
     if (!kata) throw notFound();
-    const [original, answer, tests] = await Promise.all([
+    const [original, answer, docs, tests, hints] = await Promise.all([
       loadOriginal(kata.file),
       getAnswer(kata.id),
+      loadDocs(kata.id),
       loadTests(kata.file),
+      loadHints(kata.id),
       loadHighlighter(),
     ]);
-    return { kata, original, answer, tests };
+    return { kata, original, answer, docs, tests, hints };
   },
   component: function Kata() {
     const data = kataRoute.useLoaderData();

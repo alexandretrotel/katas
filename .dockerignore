@@ -1,0 +1,14 @@
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!Cargo.toml
+!Cargo.lock
+!tsconfig.json
+!.oxfmtrc.json
+!tsconfig
+!cli
+!katas
+!runner
+**/node_modules
+**/target

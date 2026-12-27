@@ -275,6 +275,12 @@ importers:
 
   katas/03-advanced/react: {}
 
+  runner:
+    dependencies:
+      oxfmt:
+        specifier: ^0.84.0
+        version: 0.84.0
+
 packages:
 
   '@babel/code-frame@7.29.20':

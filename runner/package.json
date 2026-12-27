@@ -1,0 +1,8 @@
+{
+  "name": "runner",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "oxfmt": "^0.84.0"
+  }
+}

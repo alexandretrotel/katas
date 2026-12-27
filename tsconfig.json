@@ -2,6 +2,7 @@
   "files": [],
   "references": [
     { "path": "./cli" },
+    { "path": "./runner" },
     { "path": "./katas/01-basics/node" },
     { "path": "./katas/01-basics/react/tsconfig.app.json" },
     { "path": "./katas/01-basics/react/tsconfig.node.json" },

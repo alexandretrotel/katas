@@ -10,5 +10,6 @@
 !cli
 !katas
 !runner
+!web/package.json
 **/node_modules
 **/target

@@ -1,4 +1,8 @@
 packages:
   - cli
   - runner
+  - web
   - katas/*/*
+allowBuilds:
+  esbuild: true
+  workerd: true

@@ -27,3 +27,17 @@ run = "pnpm typecheck"
 [tasks.format]
 description = "Format all the files"
 run = ["pnpm format", "cargo fmt --all"]
+
+[tasks.web]
+description = "Start the web version on your computer (needs Docker)"
+depends = ["setup"]
+raw = true
+run = """
+set -e
+docker build -t katas-runner -f runner/Dockerfile .
+docker rm -f katas-runner 2>/dev/null || true
+docker run --rm -d --init --name katas-runner --cpus 2 -p 127.0.0.1:4010:4010 katas-runner
+trap 'docker stop -t 1 katas-runner' EXIT
+pnpm --filter web migrate
+pnpm --filter web dev
+"""

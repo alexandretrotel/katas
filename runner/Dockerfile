@@ -13,6 +13,7 @@ RUN rustup component add rustfmt
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json Cargo.toml Cargo.lock ./
 COPY tsconfig ./tsconfig
+COPY web/package.json ./web/
 COPY runner/package.json ./runner/
 COPY cli/package.json ./cli/
 COPY katas ./katas

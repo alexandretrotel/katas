@@ -3,6 +3,8 @@
   "references": [
     { "path": "./cli" },
     { "path": "./runner" },
+    { "path": "./web/tsconfig.worker.json" },
+    { "path": "./web/tsconfig.node.json" },
     { "path": "./katas/01-basics/node" },
     { "path": "./katas/01-basics/react/tsconfig.app.json" },
     { "path": "./katas/01-basics/react/tsconfig.node.json" },

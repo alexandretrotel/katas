@@ -3,7 +3,8 @@ import path from "node:path";
 
 import type { Kata } from "./katas.ts";
 import { isDone, markDone } from "./progress.ts";
-import { drawCrash, drawRunning, drawTests, isPassed } from "./screen.ts";
+import { isPassed } from "./reporters/print.ts";
+import { drawCrash, drawRunning, drawTests } from "./screen.ts";
 import { runTests } from "./tests.ts";
 
 const SAVE_DELAY = 100;

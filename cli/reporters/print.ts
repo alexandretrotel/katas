@@ -1,5 +1,9 @@
 export type TestResult = { name: string; error?: string | undefined };
 
+export const isPassed = ({ error }: TestResult) => error === undefined;
+export const isTodo = ({ error }: TestResult) =>
+  /^TODO|^not yet implemented|Error: TODO\b|but got 'TODO'$/.test(error ?? "");
+
 const MARK = "@kata ";
 
 export const printTest = (test: TestResult): string => `\n${MARK}${JSON.stringify(test)}\n`;

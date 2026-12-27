@@ -2,14 +2,10 @@ import { styleText } from "node:util";
 
 import type { Kata } from "./katas.ts";
 import { isDone } from "./progress.ts";
-import type { TestResult } from "./reporters/print.ts";
+import { isPassed, isTodo, type TestResult } from "./reporters/print.ts";
 
 const BAR_WIDTH = 20;
 const MAX_ERROR_LINES = 10;
-
-export const isPassed = ({ error }: TestResult) => error === undefined;
-export const isTodo = ({ error }: TestResult) =>
-  /^TODO|^not yet implemented|Error: TODO\b|but got 'TODO'$/.test(error ?? "");
 
 const key = (letter: string, name: string) => `${styleText("cyan", `[${letter}]`)} ${name}`;
 

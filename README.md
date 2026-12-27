@@ -22,7 +22,7 @@ mise trust
 mise run learn
 ```
 
-The first time, it installs the packages. Then it opens the first kata and runs its tests each time you save. When they all pass, press `n` for the next one.
+The first time, it installs the packages. Then it opens the first kata and runs its tests each time you save. When they all pass, press `n` for the next one. If you are stuck, press `h` for a hint or `d` for the docs of the kata.
 
 ## Commands
 
@@ -56,7 +56,7 @@ In each folder, go in order: the katas get harder. Do the basics first, then int
 
 1. Open the file in `src/`. The top lists the useful APIs, but not where to use them.
 2. Replace each `TODO` until the tests pass.
-3. Stuck? Read the docs first, then look at the same file in `solutions/`.
+3. Stuck? Press `d` for the docs, then `h` for a hint. If it is not enough, look at the same file in `solutions/`.
 4. Do it again from memory a few days later. This is how you really learn it.
 
 To empty a kata, commit your answer, then take the first version back:

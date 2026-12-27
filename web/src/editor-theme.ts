@@ -1,5 +1,14 @@
 import { EditorView } from "@codemirror/view";
 
+const popup = {
+  border: "0",
+  borderRadius: "10px",
+  background: "var(--popup)",
+  color: "var(--text)",
+  boxShadow: "var(--shadow-popup)",
+  overflow: "hidden",
+};
+
 export const editorTheme = EditorView.theme({
   "&": { height: "100%", background: "transparent", color: "var(--code-text)" },
   "&.cm-focused": { outline: "none" },
@@ -16,4 +25,67 @@ export const editorTheme = EditorView.theme({
   "&.cm-focused .cm-matchingBracket": { background: "var(--selection)", outline: "none" },
   ".cm-panels": { background: "var(--surface)", color: "var(--text)" },
   ".cm-panels-top": { borderBottom: "1px solid var(--line)" },
+
+  ".cm-tooltip": { ...popup, zIndex: "10" },
+  ".cm-tooltip.cm-tooltip-autocomplete": { ...popup, overflow: "visible" },
+  ".cm-tooltip.cm-tooltip-autocomplete > ul": {
+    padding: "4px",
+    maxHeight: "260px",
+    fontFamily: "var(--mono)",
+    fontSize: "12.5px",
+  },
+  ".cm-tooltip.cm-tooltip-autocomplete > ul > li": {
+    display: "flex",
+    alignItems: "center",
+    gap: "4px",
+    padding: "4px 8px",
+    borderRadius: "6px",
+    lineHeight: "1.5",
+  },
+  ".cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected]": {
+    background: "var(--selected)",
+    color: "var(--text)",
+  },
+  ".cm-completionMatchedText": { textDecoration: "none", fontWeight: "650" },
+  ".cm-completionDetail": {
+    marginLeft: "auto",
+    paddingLeft: "16px",
+    maxWidth: "260px",
+    overflow: "hidden",
+    color: "var(--muted)",
+    fontStyle: "normal",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+  ".cm-completionIcon": { width: "16px", paddingRight: "4px", color: "var(--muted)", opacity: "1" },
+  ".cm-tooltip.cm-completionInfo": {
+    ...popup,
+    padding: "10px 12px",
+    maxWidth: "360px",
+    maxHeight: "260px",
+    overflow: "auto",
+  },
+  ".cm-lsp-hover-tooltip, .cm-lsp-signature-tooltip": {
+    padding: "10px 12px",
+    maxWidth: "min(520px, calc(100vw - 16px))",
+    maxHeight: "300px",
+    overflow: "auto",
+    fontSize: "13px",
+    lineHeight: "1.5",
+  },
+  ".cm-tooltip hr": { margin: "8px 0", border: "0", borderTop: "1px solid var(--line)" },
+  ".cm-tooltip a": { color: "var(--accent)" },
+  ".cm-lsp-documentation pre, .cm-lsp-signature": { fontFamily: "var(--mono)", fontSize: "12.5px" },
+  ".cm-diagnostic": { padding: "8px 12px", border: "0", fontSize: "13px" },
+  ".cm-diagnostic-error": { color: "var(--red)" },
+  ".cm-lintRange-error": {
+    backgroundImage: "none",
+    textDecoration: "underline wavy var(--red) 1px",
+    textUnderlineOffset: "4px",
+  },
+  ".cm-lintRange-warning": {
+    backgroundImage: "none",
+    textDecoration: "underline wavy var(--orange) 1px",
+    textUnderlineOffset: "4px",
+  },
 });

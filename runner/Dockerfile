@@ -8,7 +8,7 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && npm insta
 RUN apt-get update && apt-get install -y --no-install-recommends lld && rm -rf /var/lib/apt/lists/*
 ENV CARGO_PROFILE_DEV_DEBUG=0 RUSTFLAGS="-Clink-arg=-fuse-ld=lld"
 
-RUN rustup component add rustfmt
+RUN rustup component add rust-analyzer rust-src rustfmt
 
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json Cargo.toml Cargo.lock ./

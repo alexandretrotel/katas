@@ -92,4 +92,13 @@ app.post("/run/:id{.+}", async (c) => {
   return c.json(result);
 });
 
+app.get("/lsp/:language{typescript|rust}", (c) => {
+  if (c.req.header("upgrade") !== "websocket") return c.json({ error: "Not a WebSocket" }, 426);
+  if (c.req.header("origin") !== new URL(c.req.url).origin)
+    return c.json({ error: "Wrong origin" }, 403);
+  return fetch(`${c.env.RUNNER_URL}/lsp/${c.req.param("language")}`, {
+    headers: { upgrade: "websocket" },
+  });
+});
+
 export default app;

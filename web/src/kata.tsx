@@ -50,6 +50,7 @@ export function KataPage({ kata, original, answer, docs, tests, hints, done }: P
   const isNarrow = useNarrow();
   const { code, status, save, change, reset } = useAnswer(kata.id, answer ?? original);
   const editor = useRef<EditorView>(null);
+  const [errors, setErrors] = useState(0);
   const [tab, setTab] = useState("code");
   const [version, setVersion] = useState(0);
   const [solution, setSolution] = useState<string>();
@@ -148,6 +149,7 @@ export function KataPage({ kata, original, answer, docs, tests, hints, done }: P
           file={kata.file}
           code={code.current}
           onChange={change}
+          onErrorCount={setErrors}
           view={editor}
         />
       </div>
@@ -156,7 +158,7 @@ export function KataPage({ kata, original, answer, docs, tests, hints, done }: P
           <Editor file={kata.file} code={solution} readOnly />
         </div>
       )}
-      <StatusBar saved={status} />
+      <StatusBar file={kata.file} errors={errors} saved={status} view={editor} />
     </>
   );
 

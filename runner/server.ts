@@ -3,9 +3,12 @@ import { createServer, type IncomingMessage } from "node:http";
 import path from "node:path";
 import { text } from "node:stream/consumers";
 
+import { WebSocketServer } from "ws";
+
 import { findKatas, type Kata, ROOT } from "../cli/katas.ts";
 import { runTests } from "../cli/tests.ts";
 import { formatCode } from "./format.ts";
+import { connect, hasServer } from "./language-server.ts";
 
 const PORT = 4010;
 const TIME_LIMIT = 60_000;
@@ -61,6 +64,16 @@ const server = createServer(async (request, response) => {
   } catch (error) {
     send(500, { error: (error as Error).message });
   }
+});
+
+const sockets = new WebSocketServer({ noServer: true });
+server.on("upgrade", (request, socket, head) => {
+  const language = request.url?.replace(/^\/lsp\//, "") ?? "";
+  if (!hasServer(language) || request.headers.origin) {
+    socket.destroy();
+    return;
+  }
+  sockets.handleUpgrade(request, socket, head, (client) => void connect(client, language));
 });
 
 server.listen(PORT, () => console.log(`The runner listens on port ${PORT}`));

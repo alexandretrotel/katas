@@ -24,6 +24,12 @@
 
   --accent: light-dark(#1b62a5, #84bdf3);
   --code-text: light-dark(#3b3b3b, #cccccc);
+  --code-comment: light-dark(#008000, #6a9955);
+  --code-keyword: light-dark(#0000ff, #569cd6);
+  --code-string: light-dark(#a31515, #ce9178);
+  --code-number: light-dark(#098658, #b5cea8);
+  --code-type: light-dark(#267f99, #4ec9b0);
+  --code-function: light-dark(#795e26, #dcdcaa);
 
   --shadow-card: 0 0 0 1px var(--edge), 0 1px 2px rgb(0 0 0 / 4%);
   --shadow-popup: 0 0 0 1px var(--edge), 0 4px 12px rgb(0 0 0 / 8%), 0 16px 40px rgb(0 0 0 / 14%);
@@ -477,6 +483,10 @@ main {
     color: var(--text);
   }
 
+  .errors:hover {
+    background: var(--hover);
+  }
+
   .button.primary:hover {
     background: color-mix(in srgb, var(--text) 86%, var(--surface));
   }
@@ -511,6 +521,45 @@ h1 {
   color: var(--faint);
   font-size: 12px;
   white-space: nowrap;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    content: "";
+  }
+
+  &.ready::before {
+    background: var(--green);
+  }
+
+  &.offline::before {
+    background: var(--red);
+  }
+
+  &.starting::before {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.errors {
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
 }
 
 .saved {
@@ -556,6 +605,40 @@ h1 {
 
 .editor {
   height: 100%;
+}
+
+.cm-tooltip {
+  .tok-comment {
+    color: var(--code-comment);
+  }
+
+  .tok-keyword,
+  .tok-operatorKeyword {
+    color: var(--code-keyword);
+  }
+
+  .tok-string,
+  .tok-string2 {
+    color: var(--code-string);
+  }
+
+  .tok-number,
+  .tok-bool,
+  .tok-atom {
+    color: var(--code-number);
+  }
+
+  .tok-typeName,
+  .tok-className,
+  .tok-namespace {
+    color: var(--code-type);
+  }
+
+  .tok-macroName,
+  .tok-variableName.tok-definition,
+  .tok-propertyName.tok-definition {
+    color: var(--code-function);
+  }
 }
 
 .docs {
@@ -754,6 +837,10 @@ h1 {
   .chevron,
   [data-slot="segmented-control-indicator"] {
     transition: none;
+  }
+
+  .language::before {
+    animation: none !important;
   }
 }
 

@@ -10,6 +10,7 @@ export const FOLDERS: Record<string, Runner> = {
   "01-basics/node": "node",
   "01-basics/rust": "cargo",
   "01-basics/react": "vitest",
+  "01-basics/effect": "node",
   "02-intermediate/node": "node",
   "02-intermediate/rust": "cargo",
   "02-intermediate/react": "vitest",

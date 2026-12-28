@@ -5,6 +5,7 @@ const BOOK = "https://doc.rust-lang.org/book/";
 const TOKIO = "https://tokio.rs/tokio/tutorial";
 const TOKIO_API = "https://docs.rs/tokio/latest/tokio/";
 const POSTGRES = "https://www.postgresql.org/docs/current/";
+const EFFECT = "https://effect.website/docs/";
 const MDN = "https://developer.mozilla.org/en-US/docs/Web/";
 
 export const DOCS: Record<string, [link: string, apis: string]> = {
@@ -134,6 +135,71 @@ export const DOCS: Record<string, [link: string, apis: string]> = {
   "01-basics/react/16-more-hooks": [
     `${REACT}reference/react/hooks`,
     "useId · createPortal · useSyncExternalStore · useDeferredValue",
+  ],
+
+  "01-basics/effect/01-create-run": [
+    `${EFFECT}getting-started/creating-effects/`,
+    "Effect.succeed · Effect.fail · Effect.sync · Effect.try · Effect.promise · Effect.tryPromise · Effect.runSync · Effect.runPromise",
+  ],
+  "01-basics/effect/02-transform": [
+    `${EFFECT}getting-started/building-pipelines/`,
+    "pipe · Effect.map · Effect.flatMap · Effect.andThen · Effect.tap · Effect.as · Effect.zip · Effect.zipWith",
+  ],
+  "01-basics/effect/03-gen": [
+    `${EFFECT}getting-started/using-generators/`,
+    "Effect.gen · yield* · Fail in a generator · Loops in a generator",
+  ],
+  "01-basics/effect/04-errors": [
+    `${EFFECT}error-management/expected-errors/`,
+    "Data.TaggedError · Effect.catch · Effect.catchTag · Effect.catchTags · Effect.mapError · Effect.orElseSucceed · Effect.match",
+  ],
+  "01-basics/effect/05-option-result": [
+    `${EFFECT}data-types/option/`,
+    "Option.fromNullishOr · Option.map · Option.getOrElse · Option.match · Result.succeed and fail · Result.match · Effect.result · Effect.fromOption",
+  ],
+  "01-basics/effect/06-exit-cause": [
+    `${EFFECT}error-management/unexpected-errors/`,
+    "Effect.die · Effect.orDie · Effect.exit · Effect.catchDefect · Effect.runPromiseExit · Exit.isSuccess · Cause.hasFails · Cause.findErrorOption",
+  ],
+  "01-basics/effect/07-all-foreach": [
+    `${EFFECT}concurrency/basic-concurrency/`,
+    'Effect.all · Effect.forEach · concurrency · mode: "result" · Effect.partition · Effect.firstSuccessOf',
+  ],
+  "01-basics/effect/08-services": [
+    `${EFFECT}requirements-management/services/`,
+    "Context.Service · yield* Service · Service.of · Effect.provideService",
+  ],
+  "01-basics/effect/09-layers": [
+    `${EFFECT}requirements-management/layers/`,
+    "Layer.succeed · Layer.effect · Layer.provide · Layer.provideMerge · Effect.provide · Context.Reference",
+  ],
+  "01-basics/effect/10-resources": [
+    `${EFFECT}resource-management/scope/`,
+    "Effect.ensuring · Effect.acquireRelease · Effect.scoped · Effect.addFinalizer · Effect.acquireUseRelease · Effect.onExit",
+  ],
+  "01-basics/effect/11-ref": [
+    `${EFFECT}state-management/ref/`,
+    "Ref.make · Ref.get and set · Ref.update · Ref.updateAndGet · Ref.getAndUpdate · Ref.getAndSet · Ref.modify",
+  ],
+  "01-basics/effect/12-fibers": [
+    `${EFFECT}concurrency/fibers/`,
+    "Effect.forkChild · Fiber.join · Fiber.interrupt · Effect.sleep · Effect.race · Deferred",
+  ],
+  "01-basics/effect/13-time": [
+    `${EFFECT}error-management/timing-out/`,
+    "Duration · Effect.sleep · Effect.delay · Effect.timeout · Effect.timeoutOption · Effect.timed",
+  ],
+  "01-basics/effect/14-retry-repeat": [
+    `${EFFECT}error-management/retrying/`,
+    "Effect.retry · Retry options · Schedule.exponential · Effect.repeat · Schedule.recurs · Schedule.spaced",
+  ],
+  "01-basics/effect/15-schema": [
+    `${EFFECT}schema/introduction/`,
+    "Schema.Struct · Schema.decodeUnknownSync · Schema.decodeUnknownOption · Schema.decodeUnknownEffect · Schema.is · Schema.Literals · Schema.Array · Schema.check · Schema.FiniteFromString · Schema.encodeSync",
+  ],
+  "01-basics/effect/16-stream": [
+    `${EFFECT}stream/introduction/`,
+    "Stream.fromIterable · Stream.runCollect · Stream.map and filter · Stream.iterate · Stream.take · Stream.runFold · Stream.mapEffect · Stream.splitLines",
   ],
 
   "01-basics/rust/s01_strings": [

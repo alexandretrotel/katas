@@ -22,19 +22,27 @@ mise trust
 mise run learn
 ```
 
-The first time, it installs the packages. Then it opens the first kata and runs its tests each time you save. When they all pass, press `n` for the next one. If you are stuck, press `h` for a hint or `d` for the docs of the kata.
+The first time, it installs the packages. Then it plans your session: up to 3 katas to review, then one new kata. It runs the tests each time you save. When they all pass, press `n` for the next one. If you are stuck, press `h` for a hint or `d` for the docs of the kata.
+
+Run it once a day. You never choose between learning and reviewing: the session does it for you.
 
 ## Commands
 
-| Command                         | What it does                              |
-| ------------------------------- | ----------------------------------------- |
-| `mise run learn`                | Open the first kata you have not finished |
-| `mise run learn basics/react`   | Only one level or folder                  |
-| `mise run learn basics/node/01` | Only one kata                             |
-| `mise run typecheck`            | Check the TypeScript types                |
-| `mise run format`               | Format all the files                      |
+| Command                         | What it does               |
+| ------------------------------- | -------------------------- |
+| `mise run learn`                | Start today's session      |
+| `mise run learn basics/react`   | Only one level or folder   |
+| `mise run learn basics/node/01` | Only one kata              |
+| `mise run typecheck`            | Check the TypeScript types |
+| `mise run format`               | Format all the files       |
 
-The katas you finished are in `.progress`. Git ignores this file, so your progress stays on your computer.
+The katas you finished, and when to review them, are in `.progress`. Git ignores this file, so your progress stays on your computer.
+
+## Reviews
+
+A finished kata comes back for review after 1 day, then 3, 7, 14 and 30 days. If you used the hint or the docs, it stays at the same step. If you quit before the tests pass, it comes back next session.
+
+For a review, your answer goes to `.review/` and the file starts empty again. When you leave the kata, even with `q`, your answer comes back.
 
 ## Katas
 
@@ -58,7 +66,7 @@ In each folder, go in order: the katas get harder. Do the basics first, then int
 1. Open the file in `src/`. The top lists the useful APIs, but not where to use them.
 2. Replace each `TODO` until the tests pass.
 3. Stuck? Press `d` for the docs, then `h` for a hint. If it is not enough, look at the same file in `solutions/`.
-4. Do it again from memory a few days later. This is how you really learn it.
+4. Do it again from memory when the session brings it back. This is how you really learn it.
 
 To empty a kata, take the first version back. This deletes your answer:
 

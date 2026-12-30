@@ -2,10 +2,8 @@ import { stripVTControlCharacters, styleText } from "node:util";
 
 import type { Docs } from "./help.ts";
 import type { Kata } from "./katas.ts";
-import { isDone } from "./progress.ts";
 import type { TestResult } from "./reporters/print.ts";
 
-const BAR_WIDTH = 20;
 const MAX_ERROR_LINES = 10;
 const MAX_WIDTH = 90;
 
@@ -19,41 +17,35 @@ export const findBlocked = (tests: TestResult[]): TestResult | undefined =>
 
 const key = (letter: string, name: string) => `${styleText("cyan", `[${letter}]`)} ${name}`;
 
-function draw(katas: Kata[], kata: Kata, score: string, body: string[], keys: string[]): void {
-  const done = katas.filter(isDone).length;
-  const filled = Math.floor((done / katas.length) * BAR_WIDTH);
-  const bar =
-    styleText("green", "█".repeat(filled)) + styleText("dim", "░".repeat(BAR_WIDTH - filled));
-  const header = `${styleText("bold", "Katas (型)")}   ${done}/${katas.length} done   ${bar}`;
+function draw(top: string, kata: Kata, score: string, body: string[], keys: string[]): void {
+  const header = `${styleText("bold", "Katas (型)")}   ${top}`;
   const title = `${styleText("bold", kata.file)}   ${score}`;
   console.clear();
   console.log([header, title, ...body, [...keys, key("q", "quit")].join("   ")].join("\n\n"));
 }
 
-export function drawRunning(katas: Kata[], kata: Kata): void {
-  draw(katas, kata, "", ["  Running the tests..."], []);
+export function drawRunning(top: string, kata: Kata): void {
+  draw(top, kata, "", ["  Running the tests..."], []);
 }
 
-export function drawCrash(katas: Kata[], kata: Kata, message: string): void {
-  draw(katas, kata, "", [indent(message)], [key("d", "docs")]);
+export function drawCrash(top: string, kata: Kata, message: string): void {
+  draw(top, kata, "", [indent(message)], [key("d", "docs")]);
 }
 
 export function drawTests(
-  katas: Kata[],
+  top: string,
   kata: Kata,
   tests: TestResult[],
   hint: { text: string; isShown: boolean } | undefined,
+  done: string,
+  hasNext: boolean,
 ): void {
   const passed = tests.filter(isPassed).length;
   const score = `${passed}/${tests.length}`;
   const list = tests.map(testLine).join("\n");
   if (passed === tests.length) {
-    const message = katas.every(isDone)
-      ? "Done! There is no other kata to do here."
-      : "Done! Read your code again, then press n.";
-    const keys = katas.every(isDone) ? [] : [key("n", "next")];
-    const body = [list, styleText("green", message)];
-    return draw(katas, kata, score, body, [...keys, key("d", "docs")]);
+    const keys = hasNext ? [key("n", "next")] : [];
+    return draw(top, kata, score, [list, styleText("green", done)], [...keys, key("d", "docs")]);
   }
   const failed = tests.find(isFailed);
   const error = failed ? [`  ${styleText("red", failed.name)}\n${indent(failed.error ?? "")}`] : [];
@@ -61,19 +53,13 @@ export function drawTests(
     ? [`  ${styleText("yellow", "Hint")}\n${paragraph(hint.text)}`]
     : [];
   const hintKey = hint ? [key("h", hint.isShown ? "hide hint" : "hint")] : [];
-  draw(katas, kata, score, [list, ...error, ...shownHint], [...hintKey, key("d", "docs")]);
+  draw(top, kata, score, [list, ...error, ...shownHint], [...hintKey, key("d", "docs")]);
 }
 
-export function drawDocs(katas: Kata[], kata: Kata, { link, apis }: Docs, page: number): void {
+export function drawDocs(top: string, kata: Kata, { link, apis }: Docs, page: number): void {
   const api = apis[page];
   if (!api)
-    return draw(
-      katas,
-      kata,
-      "docs",
-      ["  There are no docs for this kata yet."],
-      [key("d", "back")],
-    );
+    return draw(top, kata, "docs", ["  There are no docs for this kata yet."], [key("d", "back")]);
   const title = `  ${styleText("bold", api.name)}   ${styleText("dim", `${page + 1}/${apis.length}`)}`;
   const code = api.code
     .split("\n")
@@ -82,7 +68,7 @@ export function drawDocs(katas: Kata[], kata: Kata, { link, apis }: Docs, page: 
   const body = [title, paragraph(api.text), ...(api.code ? [code] : [])];
   const arrows = apis.length > 1 ? [key("←/→", "other API")] : [];
   const source = `  ${styleText("dim", link)}`;
-  draw(katas, kata, "docs", [...body, source], [...arrows, key("d", "back")]);
+  draw(top, kata, "docs", [...body, source], [...arrows, key("d", "back")]);
 }
 
 function paragraph(text: string): string {

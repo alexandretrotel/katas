@@ -22,9 +22,9 @@ mise trust
 mise run learn
 ```
 
-The first time, it installs the packages. Then it plans your session: up to 3 katas to review, then one new kata. It runs the tests each time you save. When they all pass, press `n` for the next one. If you are stuck, press `h` for a hint or `d` for the docs of the kata.
+The first time, it installs the packages. Then it plans your session with up to 3 katas to review and one new kata. It runs the tests each time you save. When they all pass, press `n` for the next one. If you are stuck, press `h` for a hint or `d` for the docs of the kata.
 
-Run it once a day. You never choose between learning and reviewing: the session does it for you.
+Run it once a day. You never choose between learning and reviewing, because the session does it for you.
 
 ## Commands
 

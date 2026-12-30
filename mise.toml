@@ -10,7 +10,7 @@ sources = ["pnpm-lock.yaml"]
 outputs = ["node_modules/.modules.yaml"]
 
 [tasks.learn]
-description = "Plan a session: the katas to review, then one new kata"
+description = "Plan a session with the katas to review and one new kata"
 depends = ["setup"]
 usage = 'arg "[kata]" help="A level, a folder or one kata: basics, intermediate/react, basics/node/01..."'
 raw = true

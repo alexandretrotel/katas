@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export type Runner = "node" | "vitest" | "cargo";
+export type Runner = "node" | "dom" | "cargo";
 export type Kata = { id: string; name: string; runner: Runner; folder: string; file: string };
 
 export const ROOT = path.join(import.meta.dirname, "..");
@@ -9,12 +9,12 @@ export const ROOT = path.join(import.meta.dirname, "..");
 export const FOLDERS: Record<string, Runner> = {
   "01-basics/node": "node",
   "01-basics/rust": "cargo",
-  "01-basics/react": "vitest",
+  "01-basics/react": "dom",
   "01-basics/web": "node",
   "01-basics/effect": "node",
   "02-intermediate/node": "node",
   "02-intermediate/rust": "cargo",
-  "02-intermediate/react": "vitest",
+  "02-intermediate/react": "dom",
   "03-advanced/node": "node",
   "03-advanced/react": "node",
   "03-advanced/postgres": "cargo",

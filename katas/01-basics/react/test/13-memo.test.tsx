@@ -1,31 +1,33 @@
+import assert from "node:assert/strict";
+import { mock, test } from "node:test";
+
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { memo } from "react";
-import { expect, test, vi } from "vitest";
 
 import * as k from "#kata/13-memo.tsx";
 
 test("FastItem", () => {
-  const onRender = vi.fn();
+  const onRender = mock.fn();
   const { rerender } = render(<k.FastItem name="a" onRender={onRender} />);
   rerender(<k.FastItem name="a" onRender={onRender} />);
-  expect(onRender).toHaveBeenCalledTimes(1);
+  assert.equal(onRender.mock.callCount(), 1);
   rerender(<k.FastItem name="b" onRender={onRender} />);
-  expect(onRender).toHaveBeenCalledTimes(2);
+  assert.equal(onRender.mock.callCount(), 2);
 });
 test("SortedNames", async () => {
-  const sort = vi.fn((names) => names.toSorted());
+  const sort = mock.fn((names) => names.toSorted());
   const names = ["b", "a"];
   const { container, rerender } = render(<k.SortedNames names={names} sort={sort} />);
   await userEvent.click(screen.getByRole("button"));
-  expect(container.querySelector("p")?.textContent).toBe("a, b");
-  expect(sort).toHaveBeenCalledTimes(1);
+  assert.equal(container.querySelector("p")?.textContent, "a, b");
+  assert.equal(sort.mock.callCount(), 1);
   rerender(<k.SortedNames names={["d", "c"]} sort={sort} />);
-  expect(container.querySelector("p")?.textContent).toBe("c, d");
+  assert.equal(container.querySelector("p")?.textContent, "c, d");
 });
 test("Page", async () => {
-  const renders = vi.fn();
-  const select = vi.fn();
+  const renders = mock.fn();
+  const select = mock.fn();
   const Child = memo(({ onSelect }: { onSelect: (id: string) => void }) => {
     renders();
     return (
@@ -36,7 +38,10 @@ test("Page", async () => {
   });
   render(<k.Page Child={Child} select={select} />);
   await userEvent.click(screen.getByRole("button"));
-  expect(renders).toHaveBeenCalledTimes(1);
+  assert.equal(renders.mock.callCount(), 1);
   await userEvent.click(screen.getByRole("link"));
-  expect(select).toHaveBeenCalledWith("1");
+  assert.deepEqual(
+    select.mock.calls.map((call) => call.arguments),
+    [["1"]],
+  );
 });

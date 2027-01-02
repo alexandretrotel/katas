@@ -1,7 +1,0 @@
-{
-  "extends": "../../../tsconfig/react.json",
-  "compilerOptions": {
-    "paths": { "#kata/*": ["./src/*"] }
-  },
-  "include": ["src", "solutions", "test"]
-}

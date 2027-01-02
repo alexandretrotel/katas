@@ -1,5 +1,7 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import { act, render, renderHook, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
 
 import * as k from "#kata/16-more-hooks.tsx";
 
@@ -10,7 +12,7 @@ test("Field", () => {
       <k.Field label="City" />
     </>,
   );
-  expect(screen.getByLabelText("Name")).not.toBe(screen.getByLabelText("City"));
+  assert.notEqual(screen.getByLabelText("Name"), screen.getByLabelText("City"));
 });
 test("Modal", () => {
   const { container } = render(
@@ -18,9 +20,9 @@ test("Modal", () => {
       <k.Modal>Hi</k.Modal>
     </main>,
   );
-  expect(screen.getByRole("dialog").textContent).toBe("Hi");
-  expect(screen.getByRole("dialog").parentElement).toBe(document.body);
-  expect(container.innerHTML).toBe("<main></main>");
+  assert.equal(screen.getByRole("dialog").textContent, "Hi");
+  assert.ok(screen.getByRole("dialog").parentElement === document.body, "it is not in the body");
+  assert.equal(container.innerHTML, "<main></main>");
 });
 test("useStore", () => {
   let value = 1;
@@ -33,14 +35,14 @@ test("useStore", () => {
     },
   };
   const { result, unmount } = renderHook(() => k.useStore(store));
-  expect(result.current).toBe(1);
+  assert.equal(result.current, 1);
   act(() => {
     value = 2;
     listeners.forEach((listener) => listener());
   });
-  expect(result.current).toBe(2);
+  assert.equal(result.current, 2);
   unmount();
-  expect(listeners.size).toBe(0);
+  assert.equal(listeners.size, 0);
 });
 test("Results", () => {
   const seen: string[] = [];
@@ -50,6 +52,6 @@ test("Results", () => {
   };
   const { container, rerender } = render(<k.Results query="a" SlowList={SlowList} />);
   rerender(<k.Results query="ab" SlowList={SlowList} />);
-  expect(seen, "first the old value, then the new one").toEqual(["a", "a", "ab"]);
-  expect(container.innerHTML).toBe("<p>ab</p>");
+  assert.deepEqual(seen, ["a", "a", "ab"], "first the old value, then the new one");
+  assert.equal(container.innerHTML, "<p>ab</p>");
 });

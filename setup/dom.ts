@@ -1,3 +1,5 @@
+import { afterEach } from "node:test";
+
 import { JSDOM } from "jsdom";
 
 const FROM_JSDOM = [
@@ -20,3 +22,5 @@ for (const name of Object.getOwnPropertyNames(window)) {
   const value: unknown = Reflect.get(window, name);
   Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
 }
+
+Object.assign(globalThis, { afterEach, IS_REACT_ACT_ENVIRONMENT: true });

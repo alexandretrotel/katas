@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "esbuild": "^0.28.2",
     "jsdom": "^31.3.0"
   },
   "devDependencies": {

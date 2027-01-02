@@ -1,30 +1,35 @@
+import assert from "node:assert/strict";
+import { afterEach, beforeEach, mock, test } from "node:test";
+
 import { act, render, renderHook } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import * as k from "#kata/01-search.tsx";
 
-beforeEach(() => vi.useFakeTimers());
-afterEach(() => vi.useRealTimers());
+beforeEach(() => mock.timers.enable({ apis: ["setInterval", "setTimeout"] }));
+afterEach(() => mock.timers.reset());
 
-const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+const wait = (ms: number) => act(async () => mock.timers.tick(ms));
 const setup = (search: (query: string, signal: AbortSignal) => Promise<string[]>) =>
   renderHook(({ query }) => k.useSearch(query, search), { initialProps: { query: "" } });
 
 test("useSearch: one request after 300 ms", async () => {
-  const search = vi.fn(async (query) => [query]);
+  const search = mock.fn(async (query) => [query]);
   const { result, rerender } = setup(search);
-  expect(result.current.status).toBe("idle");
+  assert.equal(result.current.status, "idle");
   rerender({ query: "a" });
-  expect(result.current.status).toBe("loading");
+  assert.equal(result.current.status, "loading");
   await wait(200);
   rerender({ query: "an" });
   await wait(200);
-  expect(search).not.toHaveBeenCalled();
+  assert.equal(search.mock.callCount(), 0);
   await wait(100);
-  expect(search.mock.calls.map(([query]) => query)).toEqual(["an"]);
-  expect(result.current).toEqual({ status: "done", results: ["an"] });
+  assert.deepEqual(
+    search.mock.calls.map((call) => call.arguments[0]),
+    ["an"],
+  );
+  assert.deepEqual(result.current, { status: "done", results: ["an"] });
   rerender({ query: "" });
-  expect(result.current).toEqual({ status: "idle", results: [] });
+  assert.deepEqual(result.current, { status: "idle", results: [] });
 });
 test("useSearch: cancels the old request", async () => {
   const requests: (PromiseWithResolvers<string[]> & { signal: AbortSignal })[] = [];
@@ -37,17 +42,17 @@ test("useSearch: cancels the old request", async () => {
   rerender({ query: "a" });
   await wait(300);
   rerender({ query: "an" });
-  expect(requests[0]?.signal.aborted).toBe(true);
+  assert.equal(requests[0]?.signal.aborted, true);
   await wait(300);
   await act(async () => requests[1]?.resolve(["new"]));
   await act(async () => requests[0]?.resolve(["old"]));
-  expect(result.current.results).toEqual(["new"]);
+  assert.deepEqual(result.current.results, ["new"]);
 });
 test("Results", () => {
   const html = (status: "idle" | "loading" | "done", results: string[] = []) =>
     render(<k.Results status={status} results={results} />).container.innerHTML;
-  expect(html("idle")).toBe("");
-  expect(html("loading")).toBe("<p>Loading</p>");
-  expect(html("done")).toBe("<p>No results</p>");
-  expect(html("done", ["Ann"])).toBe("<ul><li>Ann</li></ul>");
+  assert.equal(html("idle"), "");
+  assert.equal(html("loading"), "<p>Loading</p>");
+  assert.equal(html("done"), "<p>No results</p>");
+  assert.equal(html("done", ["Ann"]), "<ul><li>Ann</li></ul>");
 });

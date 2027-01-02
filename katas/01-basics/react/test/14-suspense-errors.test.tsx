@@ -1,6 +1,8 @@
+import assert from "node:assert/strict";
+import { mock, test } from "node:test";
+
 import { act, render } from "@testing-library/react";
 import { Suspense } from "react";
-import { expect, test, vi } from "vitest";
 
 import * as k from "#kata/14-suspense-errors.tsx";
 
@@ -15,15 +17,15 @@ test("UserName", async () => {
         </Suspense>,
       )),
   );
-  expect(view.container.innerHTML).toBe("<p>Ann</p>");
+  assert.equal(view.container.innerHTML, "<p>Ann</p>");
 });
 test("UserCard", async () => {
   const { promise, resolve } = Promise.withResolvers<{ name: string }>();
   let view!: ReturnType<typeof render>;
   await act(async () => (view = render(<k.UserCard userPromise={promise} />)));
-  expect(view.container.innerHTML).toBe("<p>Loading</p>");
+  assert.equal(view.container.innerHTML, "<p>Loading</p>");
   await act(async () => resolve({ name: "Ann" }));
-  expect(view.container.querySelector("p:last-child")?.textContent).toBe("Ann");
+  assert.equal(view.container.querySelector("p:last-child")?.textContent, "Ann");
 });
 test("ErrorBoundary", () => {
   const Broken = () => {
@@ -34,19 +36,19 @@ test("ErrorBoundary", () => {
       <p>ok</p>
     </k.ErrorBoundary>,
   );
-  expect(container.innerHTML).toBe("<p>ok</p>");
+  assert.equal(container.innerHTML, "<p>ok</p>");
   unmount();
   const second = render(
     <k.ErrorBoundary fallback={<p>Oops</p>}>
       <Broken />
     </k.ErrorBoundary>,
   );
-  expect(second.container.innerHTML).toBe("<p>Oops</p>");
+  assert.equal(second.container.innerHTML, "<p>Oops</p>");
 });
 test("lazyComponent", async () => {
-  const load = vi.fn(async () => ({ default: () => <p>chart</p> }));
+  const load = mock.fn(async () => ({ default: () => <p>chart</p> }));
   const Chart = k.lazyComponent(load);
-  expect(load).not.toHaveBeenCalled();
+  assert.equal(load.mock.callCount(), 0);
   let view!: ReturnType<typeof render>;
   await act(
     async () =>
@@ -56,5 +58,5 @@ test("lazyComponent", async () => {
         </Suspense>,
       )),
   );
-  expect(view.container.innerHTML).toBe("<p>chart</p>");
+  assert.equal(view.container.innerHTML, "<p>chart</p>");
 });

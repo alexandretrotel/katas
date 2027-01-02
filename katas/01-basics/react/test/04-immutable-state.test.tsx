@@ -1,6 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test } from "vitest";
 
 import * as k from "#kata/04-immutable-state.tsx";
 
@@ -10,20 +12,20 @@ const todos = Object.freeze([a, b]);
 
 test("addTodo", () => {
   const c = { id: 3, text: "c", done: false };
-  expect(k.addTodo(todos, c)).toEqual([a, b, c]);
+  assert.deepEqual(k.addTodo(todos, c), [a, b, c]);
 });
 test("toggleTodo", () => {
   const result = k.toggleTodo(todos, 2);
-  expect(result).toEqual([a, { ...b, done: true }]);
-  expect(result[0]).toBe(a);
+  assert.deepEqual(result, [a, { ...b, done: true }]);
+  assert.equal(result[0], a);
 });
-test("removeTodo", () => expect(k.removeTodo(todos, 1)).toEqual([b]));
+test("removeTodo", () => assert.deepEqual(k.removeTodo(todos, 1), [b]));
 test("moveTo", () => {
   const user = Object.freeze({
     name: "Ann",
     address: Object.freeze({ city: "Lyon", country: "FR" }),
   });
-  expect(k.moveTo(user, "Paris")).toEqual({
+  assert.deepEqual(k.moveTo(user, "Paris"), {
     name: "Ann",
     address: { city: "Paris", country: "FR" },
   });
@@ -31,5 +33,8 @@ test("moveTo", () => {
 test("Tags", async () => {
   render(<k.Tags initialTags={["js", "rust", "sql"]} />);
   await userEvent.click(screen.getByRole("button", { name: "rust" }));
-  expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["js", "sql"]);
+  assert.deepEqual(
+    screen.getAllByRole("button").map((b) => b.textContent),
+    ["js", "sql"],
+  );
 });

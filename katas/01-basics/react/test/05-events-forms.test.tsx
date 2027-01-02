@@ -1,11 +1,13 @@
+import assert from "node:assert/strict";
+import { mock, test } from "node:test";
+
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test, vi } from "vitest";
 
 import * as k from "#kata/05-events-forms.tsx";
 
 test("LoginForm", async () => {
-  const onLogin = vi.fn();
+  const onLogin = mock.fn();
   let prevented;
   render(
     <div onSubmit={(event) => (prevented = event.defaultPrevented)}>
@@ -14,30 +16,33 @@ test("LoginForm", async () => {
   );
   await userEvent.type(screen.getByRole<HTMLInputElement>("textbox"), "ann@mail.com");
   await userEvent.click(screen.getByRole<HTMLButtonElement>("button"));
-  expect(onLogin).toHaveBeenCalledWith("ann@mail.com");
-  expect(prevented, "the page would reload").toBe(true);
+  assert.deepEqual(
+    onLogin.mock.calls.map((call) => call.arguments),
+    [["ann@mail.com"]],
+  );
+  assert.equal(prevented, true, "the page would reload");
 });
 test("ClearableInput", async () => {
   render(<k.ClearableInput />);
   const input = screen.getByRole<HTMLInputElement>("textbox");
   await userEvent.type(input, "hello");
-  expect(input.value).toBe("hello");
+  assert.equal(input.value, "hello");
   await userEvent.type(input, "{Escape}");
-  expect(input.value).toBe("");
+  assert.equal(input.value, "");
 });
 test("Terms", async () => {
   render(<k.Terms />);
-  expect(screen.getByRole<HTMLButtonElement>("button").disabled).toBe(true);
+  assert.equal(screen.getByRole<HTMLButtonElement>("button").disabled, true);
   await userEvent.click(screen.getByRole("checkbox"));
-  expect(screen.getByRole<HTMLButtonElement>("button").disabled).toBe(false);
+  assert.equal(screen.getByRole<HTMLButtonElement>("button").disabled, false);
 });
 test("Row", async () => {
-  const onOpen = vi.fn();
-  const onDelete = vi.fn();
+  const onOpen = mock.fn();
+  const onDelete = mock.fn();
   const { container } = render(<k.Row onOpen={onOpen} onDelete={onDelete} />);
   await userEvent.click(screen.getByRole<HTMLButtonElement>("button"));
-  expect(onDelete).toHaveBeenCalledTimes(1);
-  expect(onOpen).not.toHaveBeenCalled();
+  assert.equal(onDelete.mock.callCount(), 1);
+  assert.equal(onOpen.mock.callCount(), 0);
   await userEvent.click(container.firstElementChild!);
-  expect(onOpen).toHaveBeenCalledTimes(1);
+  assert.equal(onOpen.mock.callCount(), 1);
 });

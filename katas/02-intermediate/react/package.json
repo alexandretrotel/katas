@@ -2,9 +2,15 @@
   "name": "intermediate-react",
   "private": true,
   "type": "module",
+  "imports": {
+    "#kata/*": {
+      "solutions": "./solutions/*",
+      "default": "./src/*"
+    }
+  },
   "scripts": {
-    "test": "vitest run",
-    "test:solutions": "SOLUTIONS=1 vitest run"
+    "test": "node --import ../../../setup/jsx.ts --import ../../../setup/dom.ts --test 'test/*.test.tsx'",
+    "test:solutions": "node --conditions=solutions --import ../../../setup/jsx.ts --import ../../../setup/dom.ts --test 'test/*.test.tsx'"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -15,8 +21,6 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "jsdom": "^31.3.0",
-    "vitest": "^5.1.2"
+    "@types/react-dom": "^19.3.0"
   }
 }

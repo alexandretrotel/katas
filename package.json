@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:solutions": "pnpm -r test:solutions",
+    "learn": "node cli/index.ts",
+    "solutions": "pnpm -r test:solutions && cargo test --workspace --all-features",
     "typecheck": "tsc -b",
-    "format": "oxfmt"
+    "format": "oxfmt && cargo fmt --all"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

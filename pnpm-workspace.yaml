@@ -1,3 +1,4 @@
 packages:
   - cli
   - katas/*/*
+verifyDepsBeforeRun: install

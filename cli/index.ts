@@ -8,7 +8,7 @@ import { startSession } from "./session.ts";
 const MAX_REVIEWS = 3;
 
 program
-  .name("mise run learn")
+  .name("pnpm learn")
   .description("Plans a session: the katas to review, then one new kata.")
   .argument("[kata]", "a level, a folder or one kata: basics, intermediate/react, basics/node/01")
   .action((wanted = "") => {

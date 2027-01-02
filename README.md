@@ -13,13 +13,13 @@ export function extension(file: string): string {
 
 ## Quick start
 
-You only need [mise](https://mise.jdx.dev/getting-started.html). It installs the right versions of Node.js, pnpm and Rust for you.
+You need [fnm](https://github.com/Schniz/fnm), [pnpm](https://pnpm.io/installation) and [rustup](https://rustup.rs). They pick the right versions of Node.js, pnpm and Rust for you.
 
 ```bash
 git clone https://github.com/alexandretrotel/katas.git
 cd katas
-mise trust
-mise run learn
+fnm use --install-if-missing
+pnpm learn
 ```
 
 The first time, it installs the packages. Then it plans your session with up to 3 katas to review and one new kata. It runs the tests each time you save. When they all pass, press `n` for the next one. If you are stuck, press `h` for a hint or `d` for the docs of the kata.
@@ -28,13 +28,13 @@ Run it once a day. You never choose between learning and reviewing, because the 
 
 ## Commands
 
-| Command                         | What it does               |
-| ------------------------------- | -------------------------- |
-| `mise run learn`                | Start today's session      |
-| `mise run learn basics/react`   | Only one level or folder   |
-| `mise run learn basics/node/01` | Only one kata              |
-| `mise run typecheck`            | Check the TypeScript types |
-| `mise run format`               | Format all the files       |
+| Command                     | What it does               |
+| --------------------------- | -------------------------- |
+| `pnpm learn`                | Start today's session      |
+| `pnpm learn basics/react`   | Only one level or folder   |
+| `pnpm learn basics/node/01` | Only one kata              |
+| `pnpm typecheck`            | Check the TypeScript types |
+| `pnpm format`               | Format all the files       |
 
 The katas you finished, and when to review them, are in `.progress`. Git ignores this file, so your progress stays on your computer.
 

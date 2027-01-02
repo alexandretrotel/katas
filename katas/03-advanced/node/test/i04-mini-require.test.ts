@@ -7,7 +7,7 @@ import { test, before, after } from "node:test";
 import * as k from "#kata/i04-mini-require.ts";
 
 declare global {
-  var kataRuns: number | undefined; // counter.js adds 1
+  var kataRuns: number | undefined;
 }
 
 let dir: string;

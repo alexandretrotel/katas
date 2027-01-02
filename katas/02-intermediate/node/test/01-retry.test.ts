@@ -3,7 +3,6 @@ import { test } from "node:test";
 
 import * as k from "#kata/01-retry.ts";
 
-// Fails `failures` times, then works.
 const flaky = (failures: number) => {
   const task = async () => {
     task.calls++;

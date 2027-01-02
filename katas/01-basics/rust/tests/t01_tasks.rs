@@ -1,7 +1,6 @@
 use basics_rust::t01_tasks::*;
 use tokio::time::Instant;
 
-// start_paused: the Tokio clock moves forward by itself, with no real wait.
 #[tokio::test(start_paused = true)]
 async fn test_one_by_one() {
     let start = Instant::now();

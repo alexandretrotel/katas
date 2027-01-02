@@ -8,7 +8,6 @@ import * as k from "#kata/14-retry-repeat.ts";
 const run = Effect.runPromise;
 const error = <A, E>(effect: Effect.Effect<A, E>) => run(Effect.flip(effect));
 
-// Fails `failures` times with the error, then succeeds with the number of runs.
 function flaky<E>(failures: number, makeError: () => E) {
   const state = { runs: 0 };
   const effect = Effect.suspend(() =>

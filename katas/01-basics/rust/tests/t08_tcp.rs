@@ -26,7 +26,6 @@ async fn test_serve() {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
     tokio::spawn(serve(listener));
-    // The first client stays connected: the second one must still get an answer.
     let mut first = TcpStream::connect(address).await.unwrap();
     let mut second = TcpStream::connect(address).await.unwrap();
     assert_eq!(ping(&mut second).await, "ping");

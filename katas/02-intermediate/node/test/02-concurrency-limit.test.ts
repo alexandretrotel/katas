@@ -9,7 +9,7 @@ test("mapLimit", async () => {
   let most = 0;
   const double = async (n: number) => {
     most = Math.max(most, ++running);
-    await sleep(12 - n * 2); // the last ones are the fastest
+    await sleep(12 - n * 2);
     running--;
     return n * 2;
   };

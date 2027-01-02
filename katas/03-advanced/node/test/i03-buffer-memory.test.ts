@@ -6,7 +6,7 @@ import * as k from "#kata/i03-buffer-memory.ts";
 test("decodeChunks", () =>
   assert.deepEqual(k.decodeChunks([Buffer.from([0x68, 0xc3]), Buffer.from([0xa9])]), ["h", "é"]));
 test("sameMemory", () => {
-  assert.equal(k.sameMemory(Buffer.allocUnsafe(10), Buffer.allocUnsafe(10)), true); // the 8 KB pool
+  assert.equal(k.sameMemory(Buffer.allocUnsafe(10), Buffer.allocUnsafe(10)), true);
   assert.equal(k.sameMemory(Buffer.alloc(10), Buffer.alloc(10)), false);
 });
 test("view", () => {

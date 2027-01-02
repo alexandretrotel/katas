@@ -26,7 +26,6 @@ fn test_thread_waker() {
 #[test]
 fn test_block_on() {
     assert_eq!(block_on(async { 40 + 2 }), 42);
-    // A future that another thread wakes up.
     let mut started = false;
     let woken = std::future::poll_fn(move |cx| {
         if started {

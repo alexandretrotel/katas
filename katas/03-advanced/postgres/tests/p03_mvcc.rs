@@ -38,9 +38,9 @@ fn test_is_visible() {
         )
     };
     assert!(visible(790, 0));
-    assert!(!visible(790, 813)); // replaced before the snapshot
-    assert!(visible(790, 822)); // the delete is still running
-    assert!(!visible(822, 0)); // the insert is still running
+    assert!(!visible(790, 813));
+    assert!(visible(790, 822));
+    assert!(!visible(822, 0));
 }
 #[test]
 fn test_update() {

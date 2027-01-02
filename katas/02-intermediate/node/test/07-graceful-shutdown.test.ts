@@ -7,10 +7,9 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 import * as k from "#kata/07-graceful-shutdown.ts";
 
-// A server with one request in progress, which takes `ms`.
 async function busyServer(t: TestContext, ms: number) {
   const server = http.createServer((req, res) => {
-    res.setHeader("connection", "close"); // no keep-alive, so the connection ends with the request
+    res.setHeader("connection", "close");
     setTimeout(() => res.end("done"), ms).unref();
   });
   t.after(() => {

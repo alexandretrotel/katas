@@ -1,0 +1,11 @@
+{
+  "name": "setup",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "jsdom": "^31.3.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0"
+  }
+}

@@ -51,6 +51,7 @@ For a review, your answer goes to `.review/` and the file starts empty again. Wh
 | [`01-basics/node`](katas/01-basics/node/src)               | 17    | path, fs, streams, crypto, http, workers             |
 | [`01-basics/rust`](katas/01-basics/rust/src)               | 28    | standard library, threads, channels, locks, Tokio    |
 | [`01-basics/react`](katas/01-basics/react/src)             | 16    | props, state, effects, context, Suspense, actions    |
+| [`01-basics/web`](katas/01-basics/web/src)                 | 16    | DOM, events, storage, fetch, streams, crypto         |
 | [`01-basics/effect`](katas/01-basics/effect/src)           | 16    | effects, errors, services, layers, fibers, Schema    |
 | [`02-intermediate/node`](katas/02-intermediate/node/src)   | 8     | retry, cache, router, middleware, job queue          |
 | [`02-intermediate/rust`](katas/02-intermediate/rust/src)   | 8     | newtype, builder, errors, state machine, worker pool |

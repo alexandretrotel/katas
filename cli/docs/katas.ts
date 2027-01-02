@@ -137,6 +137,71 @@ export const DOCS: Record<string, [link: string, apis: string]> = {
     "useId · createPortal · useSyncExternalStore · useDeferredValue",
   ],
 
+  "01-basics/web/01-dom": [
+    `${MDN}API/Document_Object_Model`,
+    "querySelectorAll · createElement · textContent · append and replaceChildren · classList · closest · dataset",
+  ],
+  "01-basics/web/02-events": [
+    `${MDN}API/EventTarget/addEventListener`,
+    "addEventListener · once · event.target · event.preventDefault · new CustomEvent",
+  ],
+  "01-basics/web/03-forms": [
+    `${MDN}API/FormData`,
+    "new FormData · form.elements · input.validity · checkValidity · setCustomValidity",
+  ],
+  "01-basics/web/04-storage": [
+    `${MDN}API/Web_Storage_API`,
+    "localStorage · JSON · The storage event",
+  ],
+  "01-basics/web/05-history": [
+    `${MDN}API/History_API`,
+    "location · history.pushState · history.replaceState · history.state · The popstate event · new URL",
+  ],
+  "01-basics/web/06-mutation-observer": [
+    `${MDN}API/MutationObserver`,
+    "new MutationObserver · observer.observe · observer.disconnect · mutation.addedNodes",
+  ],
+  "01-basics/web/07-custom-elements": [
+    `${MDN}API/Web_components/Using_custom_elements`,
+    "customElements · connectedCallback · attributeChangedCallback · setInterval",
+  ],
+  "01-basics/web/08-request-response": [
+    `${MDN}API/Response`,
+    "new Request · new Response · Response.json · Headers · Reading a response",
+  ],
+  "01-basics/web/09-fetch": [
+    `${MDN}API/Fetch_API/Using_Fetch`,
+    "fetch · response.ok · AbortSignal.timeout · response.body · Reading a response",
+  ],
+  "01-basics/web/10-url-pattern": [
+    `${MDN}API/URL_Pattern_API`,
+    "new URLPattern · pattern.test · pattern.exec · Groups in a pattern",
+  ],
+  "01-basics/web/11-websocket": [
+    `${MDN}API/WebSocket`,
+    "new WebSocket · socket.send · The message event · socket.close · JSON",
+  ],
+  "01-basics/web/12-blob-file": [
+    `${MDN}API/Blob`,
+    "new Blob · new File · blob.slice · Reading a blob · bytes.toBase64 · URL.createObjectURL",
+  ],
+  "01-basics/web/13-encoding": [
+    `${MDN}API/Encoding_API`,
+    "TextEncoder · TextDecoder · bytes.toBase64 · encodeURIComponent",
+  ],
+  "01-basics/web/14-web-streams": [
+    `${MDN}API/Streams_API`,
+    "new ReadableStream · Reading a stream · new TransformStream · stream.pipeThrough · TextDecoderStream · CompressionStream · Reading a blob",
+  ],
+  "01-basics/web/15-web-crypto": [
+    `${MDN}API/Web_Crypto_API`,
+    "crypto.getRandomValues · crypto.subtle.digest · crypto.subtle.importKey · crypto.subtle.verify · crypto.subtle.encrypt · TextEncoder · TextDecoder · bytes.toHex",
+  ],
+  "01-basics/web/16-messages": [
+    `${MDN}API/Channel_Messaging_API`,
+    "structuredClone · new MessageChannel · new BroadcastChannel",
+  ],
+
   "01-basics/effect/01-create-run": [
     `${EFFECT}getting-started/creating-effects/`,
     "Effect.succeed · Effect.fail · Effect.sync · Effect.try · Effect.promise · Effect.tryPromise · Effect.runSync · Effect.runPromise",

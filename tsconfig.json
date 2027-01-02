@@ -2,9 +2,11 @@
   "files": [],
   "references": [
     { "path": "./cli" },
+    { "path": "./setup" },
     { "path": "./katas/01-basics/node" },
     { "path": "./katas/01-basics/react/tsconfig.app.json" },
     { "path": "./katas/01-basics/react/tsconfig.node.json" },
+    { "path": "./katas/01-basics/web" },
     { "path": "./katas/01-basics/effect" },
     { "path": "./katas/02-intermediate/node" },
     { "path": "./katas/02-intermediate/react/tsconfig.app.json" },

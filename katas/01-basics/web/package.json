@@ -1,0 +1,15 @@
+{
+  "name": "basics-web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#kata/*": {
+      "solutions": "./solutions/*",
+      "default": "./src/*"
+    }
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.ts'",
+    "test:solutions": "node --conditions=solutions --test 'test/*.test.ts'"
+  }
+}

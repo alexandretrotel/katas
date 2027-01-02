@@ -5,10 +5,12 @@
     { "path": "./setup" },
     { "path": "./katas/01-basics/node" },
     { "path": "./katas/01-basics/react" },
+    { "path": "./katas/01-basics/react/test" },
     { "path": "./katas/01-basics/web" },
     { "path": "./katas/01-basics/effect" },
     { "path": "./katas/02-intermediate/node" },
     { "path": "./katas/02-intermediate/react" },
+    { "path": "./katas/02-intermediate/react/test" },
     { "path": "./katas/03-advanced/node" },
     { "path": "./katas/03-advanced/react" }
   ]

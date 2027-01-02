@@ -46,7 +46,7 @@ export function SendOnce({ onSend }: { onSend: () => void }): ReactNode {
 // The seconds are on the screen: state. The interval id is not: ref.
 export function Stopwatch(): ReactNode {
   const [seconds, setSeconds] = useState(0);
-  const interval = useRef<ReturnType<typeof setInterval>>(undefined);
+  const interval = useRef<number>(undefined);
   function start() {
     clearInterval(interval.current);
     interval.current = setInterval(() => setSeconds((s) => s + 1), 1000);

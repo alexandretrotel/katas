@@ -1,4 +1,10 @@
 {
   "extends": "../../../tsconfig/react.json",
-  "include": ["src", "solutions", "test"]
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "outDir": "node_modules/.cache/types"
+  },
+  "include": ["src", "solutions"]
 }

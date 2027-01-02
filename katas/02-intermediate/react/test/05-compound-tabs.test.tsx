@@ -1,6 +1,8 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test } from "vitest";
 
 import * as k from "#kata/05-compound-tabs.tsx";
 
@@ -26,22 +28,22 @@ test("Tabs and useTabs", async () => {
     </k.Tabs>,
   );
   await userEvent.click(screen.getByRole("button", { name: "a" }));
-  expect(screen.getByRole("button").textContent).toBe("z");
+  assert.equal(screen.getByRole("button").textContent, "z");
 });
 test("useTabs outside of Tabs", () => {
   const Lost = () => k.useTabs().selected;
-  expect(() => render(<Lost />)).toThrow("Use this inside <Tabs>");
+  assert.throws(() => render(<Lost />), /Use this inside <Tabs>/);
 });
 test("Tab", async () => {
   render(<Demo />);
   const selected = () => screen.getAllByRole("tab").map((tab) => tab.getAttribute("aria-selected"));
-  expect(selected()).toEqual(["true", "false"]);
+  assert.deepEqual(selected(), ["true", "false"]);
   await userEvent.click(screen.getByRole("tab", { name: "Second" }));
-  expect(selected()).toEqual(["false", "true"]);
+  assert.deepEqual(selected(), ["false", "true"]);
 });
 test("Panel", async () => {
   render(<Demo />);
-  expect(screen.getByRole("tabpanel").textContent).toBe("one");
+  assert.equal(screen.getByRole("tabpanel").textContent, "one");
   await userEvent.click(screen.getByRole("tab", { name: "Second" }));
-  expect(screen.getByRole("tabpanel").textContent).toBe("two");
+  assert.equal(screen.getByRole("tabpanel").textContent, "two");
 });

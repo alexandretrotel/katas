@@ -1,36 +1,38 @@
+import assert from "node:assert/strict";
+import { afterEach, mock, test } from "node:test";
+
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
-import { afterEach, expect, test, vi } from "vitest";
 
 import * as k from "#kata/08-use-ref.tsx";
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => mock.timers.reset());
 
 test("EditableName", () => {
   render(<k.EditableName />);
   fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-  expect(document.activeElement).toBe(screen.getByRole<HTMLInputElement>("textbox"));
+  assert.ok(document.activeElement === screen.getByRole("textbox"), "the input has no focus");
 });
 test("LabeledInput", () => {
   const ref = createRef<HTMLInputElement>();
   render(<k.LabeledInput label="Name" ref={ref} />);
-  expect(ref.current).toBe(screen.getByLabelText("Name"));
+  assert.ok(ref.current === screen.getByLabelText("Name"), "the ref is not the input");
 });
 test("SendOnce", () => {
-  const onSend = vi.fn();
+  const onSend = mock.fn();
   render(<k.SendOnce onSend={onSend} />);
   fireEvent.click(screen.getByRole("button"));
   fireEvent.click(screen.getByRole("button"));
-  expect(onSend).toHaveBeenCalledTimes(1);
+  assert.equal(onSend.mock.callCount(), 1);
 });
 test("Stopwatch", () => {
-  vi.useFakeTimers();
+  mock.timers.enable({ apis: ["setInterval", "setTimeout"] });
   const { container } = render(<k.Stopwatch />);
   const seconds = () => container.querySelector("p")?.textContent;
   fireEvent.click(screen.getByRole("button", { name: "Start" }));
-  act(() => vi.advanceTimersByTime(2000));
-  expect(seconds()).toBe("2");
+  act(() => mock.timers.tick(2000));
+  assert.equal(seconds(), "2");
   fireEvent.click(screen.getByRole("button", { name: "Stop" }));
-  act(() => vi.advanceTimersByTime(5000));
-  expect(seconds()).toBe("2");
+  act(() => mock.timers.tick(5000));
+  assert.equal(seconds(), "2");
 });

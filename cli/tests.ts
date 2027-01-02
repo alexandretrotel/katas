@@ -4,11 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { text } from "node:stream/consumers";
 
-import type { Kata, Runner } from "./katas.ts";
+import { type Kata, ROOT, type Runner } from "./katas.ts";
 import { readTests, type TestResult, withoutStack } from "./reporters/print.ts";
 
 const TIME_LIMIT = 10_000;
-const reporter = (name: string) => path.join(import.meta.dirname, "reporters", name);
+const REPORTER = path.join(import.meta.dirname, "reporters", "node.ts");
 
 async function run(command: string, args: string[], cwd: string, signal: AbortSignal) {
   signal.throwIfAborted();
@@ -38,18 +38,12 @@ async function runWithLimit(command: string, args: string[], cwd: string, signal
   }
 }
 
-async function runNode({ name, folder }: Kata, signal: AbortSignal): Promise<TestResult[]> {
-  const args = [`--test-reporter=${reporter("node.ts")}`, `test/${name}.test.ts`];
-  const { stdout, stderr } = await runWithLimit("node", args, folder, signal);
-  return orCrash(readTests(stdout), stderr);
-}
-
-async function runVitest({ name, folder }: Kata, signal: AbortSignal): Promise<TestResult[]> {
+async function runNode({ name, folder, file, runner }: Kata, signal: AbortSignal) {
+  const setups = runner === "dom" ? ["jsx.ts", "dom.ts"] : [];
   const args = [
-    "node_modules/vitest/vitest.mjs",
-    "run",
-    `--reporter=${reporter("vitest.ts")}`,
-    `test/${name}.test.tsx`,
+    ...setups.map((setup) => `--import=${path.join(ROOT, "setup", setup)}`),
+    `--test-reporter=${REPORTER}`,
+    `test/${name}.test${path.extname(file)}`,
   ];
   const { stdout, stderr } = await runWithLimit("node", args, folder, signal);
   return orCrash(readTests(stdout), stderr);
@@ -88,7 +82,7 @@ function orCrash(tests: TestResult[], stderr: string): TestResult[] {
 
 const RUNNERS: Record<Runner, typeof runNode> = {
   node: runNode,
-  vitest: runVitest,
+  dom: runNode,
   cargo: runCargo,
 };
 

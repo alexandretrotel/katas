@@ -1,12 +1,14 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, test } from "vitest";
 
 import * as k from "#kata/12-context.tsx";
 
 test("Hello", () => {
   const { container } = render(<k.Hello />);
-  expect(container.innerHTML).toBe("<p>Hello</p>");
+  assert.equal(container.innerHTML, "<p>Hello</p>");
 });
 test("French", () => {
   const { container } = render(
@@ -14,7 +16,7 @@ test("French", () => {
       <k.Hello />
     </k.French>,
   );
-  expect(container.innerHTML).toBe("<p>Bonjour</p>");
+  assert.equal(container.innerHTML, "<p>Bonjour</p>");
 });
 test("ThemeProvider and useTheme", async () => {
   const ThemeButton = () => {
@@ -27,13 +29,13 @@ test("ThemeProvider and useTheme", async () => {
     </k.ThemeProvider>,
   );
   const button = screen.getByRole("button");
-  expect(button.textContent).toBe("light");
+  assert.equal(button.textContent, "light");
   await userEvent.click(button);
-  expect(button.textContent).toBe("dark");
+  assert.equal(button.textContent, "dark");
   await userEvent.click(button);
-  expect(button.textContent).toBe("light");
+  assert.equal(button.textContent, "light");
 });
 test("useTheme without a provider", () => {
   const Lost = () => k.useTheme().theme;
-  expect(() => render(<Lost />)).toThrow(/ThemeProvider/);
+  assert.throws(() => render(<Lost />), /ThemeProvider/);
 });
